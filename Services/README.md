@@ -1,0 +1,1 @@
+# Services puis : Règles métier : vérification du stock, total du panier, passage de commande, statistiques.

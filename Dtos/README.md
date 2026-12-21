@@ -1,0 +1,1 @@
+# Dtos puis : Objets renvoyés en JSON par la Web API (jamais les entités directement).

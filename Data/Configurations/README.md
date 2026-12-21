@@ -1,0 +1,1 @@
+# Configurations puis : Une classe de configuration Fluent API par entité (clés, relations, longueurs).

@@ -1,0 +1,1 @@
+# ViewModels puis : Classes qui transportent les données vers une vue ou depuis un formulaire, avec la validation.
