@@ -35,6 +35,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<ICategorieService, CategorieService>();
 
+builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
 var app = builder.Build();
 
 // Créer les rôles et le compte admin au démarrage
