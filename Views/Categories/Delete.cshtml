@@ -1,0 +1,42 @@
+﻿@model CategorieViewModel
+
+@{
+    ViewData["Title"] = "Supprimer une catégorie";
+}
+
+<h1>Supprimer une catégorie</h1>
+
+<div class="card col-md-6">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">@Html.DisplayNameFor(c => c.Nom)</dt>
+            <dd class="col-sm-7">@Model.Nom</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(c => c.Description)</dt>
+            <dd class="col-sm-7">@Model.Description</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(c => c.NbProduits)</dt>
+            <dd class="col-sm-7">@Model.NbProduits</dd>
+        </dl>
+    </div>
+</div>
+
+@if (Model.NbProduits > 0)
+{
+    <div class="alert alert-warning mt-3 col-md-6">
+        Cette catégorie contient <strong>@Model.NbProduits produit(s)</strong>.
+        Déplacez ou supprimez d'abord ses produits avant de pouvoir la supprimer.
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+}
+else
+{
+    <p class="mt-3">Voulez-vous vraiment supprimer cette catégorie ? Cette action est définitive.</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+}
