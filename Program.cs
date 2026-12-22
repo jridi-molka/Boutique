@@ -37,7 +37,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<ICategorieService, CategorieService>();
 builder.Services.AddScoped<IImageService, ImageService>();
-
+builder.Services.AddScoped<IProduitService, ProduitService>();
 
 var app = builder.Build();
 
