@@ -21,4 +21,8 @@ public class Produit
 
     // Propriété de navigation : l'objet Categorie complet
     public Categorie? Categorie { get; set; }
+
+    public ICollection<LignePanier> LignesPanier { get; set; } = new List<LignePanier>();
+
+    public ICollection<LigneCommande> LignesCommande { get; set; } = new List<LigneCommande>();
 }

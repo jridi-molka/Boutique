@@ -14,4 +14,6 @@ public class ApplicationUser : IdentityUser
 
     // Propriété de navigation : le panier de ce client (relation 1-1)
     public Panier? Panier { get; set; }
+
+    public ICollection<Commande> Commandes { get; set; } = new List<Commande>();
 }

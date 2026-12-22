@@ -11,4 +11,6 @@ public class Panier
     public ApplicationUser? Client { get; set; }
 
     public DateTime DateCreation { get; set; } = DateTime.Now;
+
+    public ICollection<LignePanier> Lignes { get; set; } = new List<LignePanier>();
 }
