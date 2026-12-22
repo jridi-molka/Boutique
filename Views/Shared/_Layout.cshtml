@@ -97,7 +97,7 @@
                     <div class="actions-entete d-flex align-items-center gap-2">
                         <a class="btn-icone" asp-controller="Panier" asp-action="Index" aria-label="Voir le panier">
                             <i class="bi bi-bag"></i>
-                            <span class="pastille">0</span>
+                             <span class="pastille">@await Component.InvokeAsync("MiniPanier")</span>
                         </a>
                         <partial name="_ConnexionPartial" />
                     </div>
