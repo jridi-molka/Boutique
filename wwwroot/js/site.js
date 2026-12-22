@@ -1,4 +1,13 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿// Aperçu d'une photo avant l'envoi du formulaire.
+// Fonctionne pour tout <input type="file" data-apercu="idDeLImage">
+document.addEventListener('change', function (evenement) {
+    const champ = evenement.target;
+    if (!champ.matches('input[type="file"][data-apercu]')) return;
 
-// Write your JavaScript code.
+    const image = document.getElementById(champ.dataset.apercu);
+    const fichier = champ.files[0];
+
+    if (image && fichier) {
+        image.src = URL.createObjectURL(fichier);
+    }
+});

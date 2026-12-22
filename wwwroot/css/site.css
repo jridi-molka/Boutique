@@ -428,3 +428,29 @@ a {
         width: 28px;
     }
 }
+/* ---------- 12. Photos des produits ---------- */
+.miniature {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--souk-bordure);
+}
+
+.miniature-grande {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--souk-rayon);
+    border: 1px solid var(--souk-bordure);
+}
+
+.apercu-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--souk-rayon);
+    border: 2px dashed var(--souk-bordure);
+    background: var(--souk-sable);
+}

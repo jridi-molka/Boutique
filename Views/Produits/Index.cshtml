@@ -1,0 +1,71 @@
+﻿@model IEnumerable<ProduitAdminViewModel>
+
+@{
+    ViewData["Title"] = "Produits";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="mb-0">Produits</h1>
+        <p class="text-muted mb-0">@Model.Count() produit(s) dans la boutique</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Nouveau produit</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucun produit pour le moment. Ajoutez le premier !</div>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th style="width: 80px">Photo</th>
+                <th>@Html.DisplayNameFor(p => p.Nom)</th>
+                <th>@Html.DisplayNameFor(p => p.Prix)</th>
+                <th>@Html.DisplayNameFor(p => p.Stock)</th>
+                <th>@Html.DisplayNameFor(p => p.NbCommandes)</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="@(p.ImageUrl ?? "/images/produit-defaut.svg")" alt="@p.Nom" class="miniature" />
+                    </td>
+                    <td>
+                        <div class="fw-bold">@p.Nom</div>
+                        <small class="text-muted"><i class="bi bi-tag me-1"></i>@p.CategorieNom</small>
+                    </td>
+                    <td class="fw-bold">@p.Prix.ToString("N2") DT</td>
+                    <td>
+                        @if (p.Stock == 0)
+                        {
+                            <span class="badge rounded-pill text-bg-danger">Rupture</span>
+                        }
+                        else if (p.Stock <= 5)
+                        {
+                            <span class="badge rounded-pill text-bg-warning">Plus que @p.Stock</span>
+                        }
+                        else
+                        {
+                            <span class="badge rounded-pill text-bg-success">@p.Stock en stock</span>
+                        }
+                    </td>
+                    <td>@p.NbCommandes</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-pencil"></i> Modifier
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i> Supprimer
+                        </a>
+                    </td>
+                </tr>
+            }       
+        </tbody>
+    </table>
+}
