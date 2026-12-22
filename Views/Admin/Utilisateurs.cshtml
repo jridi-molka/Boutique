@@ -1,0 +1,13 @@
+﻿@model List<Boutique.ViewModels.UtilisateurViewModel>
+@{
+    ViewData["Title"] = "Utilisateurs";
+}
+
+<h2>Utilisateurs</h2>
+<table class="table table-striped">
+    <tr><th>Nom</th><th>Email</th><th>Rôle</th></tr>
+    @foreach (var u in Model)
+    {
+        <tr><td>@u.NomComplet</td><td>@u.Email</td><td>@u.Roles</td></tr>
+    }
+</table>

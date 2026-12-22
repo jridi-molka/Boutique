@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="d-flex">
+        <nav class="bg-dark p-3 min-vh-100" style="width: 220px">
+            <h5 class="text-white">Administration</h5>
+            <a class="nav-link text-white py-2" asp-controller="Admin" asp-action="Utilisateurs">Utilisateurs</a>
+            <a class="nav-link text-white py-2" asp-controller="Categories" asp-action="Index">Catégories</a>
+            <a class="nav-link text-white py-2" asp-controller="Home" asp-action="Index">Retour au site</a>
+        </nav>
+        <main class="flex-grow-1 p-4">
+            @RenderBody()
+        </main>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
