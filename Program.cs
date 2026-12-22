@@ -24,6 +24,12 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders();
+// Où envoyer l'utilisateur s'il doit se connecter ou n'a pas le droit
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Compte/Login";
+    options.AccessDeniedPath = "/Compte/AccesRefuse";
+});
 
 // Repository générique : pour n'importe quel T
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
