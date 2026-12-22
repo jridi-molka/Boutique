@@ -1,0 +1,100 @@
+﻿@model ProduitDetailViewModel
+
+@{
+    ViewData["Title"] = Model.Nom;
+}
+
+<!-- Fil d'Ariane : où suis-je ? -->
+<nav aria-label="Fil d'Ariane" class="mb-4">
+    <ol class="breadcrumb fil-ariane">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Accueil</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index">Catalogue</a></li>
+        <li class="breadcrumb-item">
+            <a asp-action="Index" asp-route-CategorieId="@Model.CategorieId">@Model.CategorieNom</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Nom</li>
+    </ol>
+</nav>
+
+<div class="row g-5 align-items-start">
+
+    <!-- Grande photo -->
+    <div class="col-lg-6">
+        <div class="detail-image @(Model.Stock == 0 ? "epuise" : "")">
+            <img src="@(Model.ImageUrl ?? "/images/produit-defaut.svg")" alt="@Model.Nom" />
+        </div>
+    </div>
+
+    <!-- Informations et achat -->
+    <div class="col-lg-6">
+        <a asp-action="Index" asp-route-CategorieId="@Model.CategorieId" class="puce-categorie">
+            <i class="bi bi-tag"></i>@Model.CategorieNom
+        </a>
+
+        <h1 class="detail-titre">@Model.Nom</h1>
+
+        <div class="detail-prix">@Model.Prix.ToString("N2") <small>DT</small></div>
+
+        <!-- État du stock -->
+        @if (Model.Stock == 0)
+        {
+            <p class="etat-stock rupture"><i class="bi bi-x-circle"></i>Épuisé pour le moment</p>
+        }
+        else if (Model.Stock <= 5)
+        {
+            <p class="etat-stock bientot"><i class="bi bi-hourglass-split"></i>Vite, plus que @Model.Stock en stock !</p>
+        }
+        else
+        {
+            <p class="etat-stock dispo"><i class="bi bi-check-circle"></i>En stock, prêt à partir</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="detail-description">@Model.Description</p>
+        }
+
+        <!-- Ajouter au panier -->
+        @if (Model.Stock > 0)
+        {
+            <form asp-controller="Panier" asp-action="Ajouter" method="post" class="bloc-achat">
+                <input type="hidden" name="produitId" value="@Model.Id" />
+
+                <label for="quantite" class="visually-hidden">Quantité</label>
+                <input type="number" id="quantite" name="quantite" value="1"
+                       min="1" max="@Model.Stock" class="form-control champ-quantite" />
+
+                <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                    <i class="bi bi-bag-plus me-2"></i>Ajouter au panier
+                </button>
+            </form>
+        }
+
+        <!-- Petits engagements -->
+        <ul class="engagements">
+            <li><i class="bi bi-truck"></i>Livraison offerte dès 150 DT</li>
+            <li><i class="bi bi-arrow-repeat"></i>Retours gratuits sous 14 jours</li>
+            <li><i class="bi bi-heart"></i>Emballé avec soin, à la main</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Vous aimerez aussi -->
+@if (Model.Similaires.Any())
+{
+    <section class="mt-5 pt-4">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <h2 class="mb-0">Vous aimerez aussi</h2>
+            <a asp-action="Index" asp-route-CategorieId="@Model.CategorieId">Tout voir dans @Model.CategorieNom →</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            @foreach (var produit in Model.Similaires)
+            {
+                <div class="col">
+                    <partial name="_CarteProduit" model="produit" />
+                </div>
+            }
+        </div>
+    </section>
+}

@@ -480,3 +480,5 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+# Photos envoyées par l'admin (propres à chaque PC)
+wwwroot/images/produits/

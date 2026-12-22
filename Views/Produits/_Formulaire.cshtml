@@ -1,0 +1,61 @@
+﻿@model ProduitFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="row g-4">
+
+    <!-- Colonne gauche : les informations -->
+    <div class="col-lg-7">
+        <div class="mb-3">
+            <label asp-for="Nom" class="form-label"></label>
+            <input asp-for="Nom" class="form-control" placeholder="Ex. : Pull en laine" />
+            <span asp-validation-for="Nom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CategorieId" class="form-label"></label>
+            <select asp-for="CategorieId" asp-items="ViewBag.Categories" class="form-select">
+                <option value="0">-- Choisissez une catégorie --</option>
+            </select>
+            <span asp-validation-for="CategorieId" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6 mb-3">
+                <label asp-for="Prix" class="form-label"></label>
+                <input asp-for="Prix" class="form-control" placeholder="Ex. : 49.90" />
+                <span asp-validation-for="Prix" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 mb-3">
+                <label asp-for="Stock" class="form-label"></label>
+                <input asp-for="Stock" class="form-control" />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="5"
+                      placeholder="Ce qui rend ce produit unique…"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Colonne droite : la photo -->
+    <div class="col-lg-5">
+        <label asp-for="Image" class="form-label"></label>
+
+        <img id="apercuImage"
+             src="@(Model.ImageUrlActuelle ?? "/images/produit-defaut.svg")"
+             alt="Aperçu de la photo"
+             class="apercu-image mb-3" />
+
+        <input asp-for="Image" type="file" class="form-control"
+               accept=".jpg,.jpeg,.png,.webp" data-apercu="apercuImage" />
+        <div class="form-text">JPG, PNG ou WEBP, 2 Mo maximum.</div>
+        <span asp-validation-for="Image" class="text-danger"></span>
+
+        <input type="hidden" asp-for="ImageUrlActuelle" />
+    </div>
+
+</div>

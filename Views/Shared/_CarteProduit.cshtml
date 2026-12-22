@@ -1,0 +1,54 @@
+﻿@model ProduitCarteViewModel
+
+<article class="carte-produit @(Model.Stock == 0 ? "epuise" : "")">
+
+    <!-- Photo + badges -->
+    <a asp-controller="Catalogue" asp-action="Details" asp-route-id="@Model.Id" class="carte-image">
+        <img src="@(Model.ImageUrl ?? "/images/produit-defaut.svg")" alt="@Model.Nom" loading="lazy" />
+
+        <div class="carte-badges">
+            @if (Model.EstNouveau)
+            {
+                <span class="badge-souk badge-nouveau">Nouveau</span>
+            }
+            @if (Model.Stock == 0)
+            {
+                <span class="badge-souk badge-rupture">Épuisé</span>
+            }
+            else if (Model.Stock <= 5)
+            {
+                <span class="badge-souk badge-dernier">Plus que @Model.Stock !</span>
+            }
+        </div>
+    </a>
+
+    <!-- Informations -->
+    <div class="carte-corps">
+        <span class="carte-categorie">@Model.CategorieNom</span>
+
+        <h3 class="carte-titre">
+            <a asp-controller="Catalogue" asp-action="Details" asp-route-id="@Model.Id">@Model.Nom</a>
+        </h3>
+
+        <div class="carte-pied">
+            <span class="carte-prix">@Model.Prix.ToString("N2") <small>DT</small></span>
+
+            @if (Model.Stock > 0)
+            {
+                <form asp-controller="Panier" asp-action="Ajouter" method="post">
+                    <input type="hidden" name="produitId" value="@Model.Id" />
+                    <button type="submit" class="btn-ajout" title="Ajouter au panier" aria-label="Ajouter @Model.Nom au panier">
+                        <i class="bi bi-bag-plus"></i>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <button type="button" class="btn-ajout" disabled title="Produit épuisé">
+                    <i class="bi bi-bag-x"></i>
+                </button>
+            }
+        </div>
+    </div>
+
+</article>

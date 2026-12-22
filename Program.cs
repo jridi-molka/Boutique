@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Boutique.Repositories;
 using Boutique.Services;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,8 +36,22 @@ builder.Services.ConfigureApplicationCookie(options =>
 // Repository générique : pour n'importe quel T
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<ICategorieService, CategorieService>();
+builder.Services.AddScoped<IImageService, ImageService>();
+builder.Services.AddScoped<IProduitService, ProduitService>();
 
 var app = builder.Build();
+
+// Culture : français, mais avec le point comme séparateur décimal (25.50)
+var culture = new CultureInfo("fr-FR");
+culture.NumberFormat.NumberDecimalSeparator = ".";
+culture.NumberFormat.CurrencyDecimalSeparator = ".";
+
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(culture),
+    SupportedCultures = new[] { culture },
+    SupportedUICultures = new[] { culture }
+});
 
 // Créer les rôles et le compte admin au démarrage
 using (var scope = app.Services.CreateScope())

@@ -1,0 +1,40 @@
+﻿@model ProduitAdminViewModel
+
+@{
+    ViewData["Title"] = "Supprimer un produit";
+}
+
+<h1>Supprimer un produit</h1>
+
+<div class="card col-lg-7">
+    <div class="card-body d-flex gap-4 align-items-center">
+        <img src="@(Model.ImageUrl ?? "/images/produit-defaut.svg")" alt="@Model.Nom" class="miniature-grande" />
+        <div>
+            <h4 class="mb-1">@Model.Nom</h4>
+            <div class="text-muted mb-2"><i class="bi bi-tag me-1"></i>@Model.CategorieNom</div>
+            <div class="fw-bold">@Model.Prix.ToString("N2") DT</div>
+            <div class="small text-muted">Stock : @Model.Stock · Commandé @Model.NbCommandes fois</div>
+        </div>
+    </div>
+</div>
+
+@if (Model.NbCommandes > 0)
+{
+    <div class="alert alert-warning mt-3 col-lg-7">
+        Ce produit apparaît dans <strong>@Model.NbCommandes commande(s)</strong>.
+        Il ne peut pas être supprimé, pour garder l'historique des ventes.
+        Mettez plutôt son stock à 0 pour le retirer de la vente.
+    </div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier le stock</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+}
+else
+{
+    <p class="mt-3">Voulez-vous vraiment supprimer ce produit ? Il sera aussi retiré des paniers. Cette action est définitive.</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Oui, supprimer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+}

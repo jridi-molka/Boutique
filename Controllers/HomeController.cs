@@ -1,14 +1,30 @@
 using System.Diagnostics;
 using Boutique.Models;
+using Boutique.Services;
+using Boutique.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Boutique.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IProduitService _produits;
+        private readonly ICategorieService _categories;
+
+        public HomeController(IProduitService produits, ICategorieService categories)
         {
-            return View();
+            _produits = produits;
+            _categories = categories;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var vm = new AccueilViewModel
+            {
+                Nouveautes = await _produits.NouveautesAsync(4),
+                Categories = await _categories.ListerAsync()
+            };
+            return View(vm);
         }
 
         public IActionResult Privacy()
@@ -16,7 +32,6 @@ namespace Boutique.Controllers
             return View();
         }
 
-        // Page « À propos »
         public IActionResult APropos()
         {
             ViewBag.Message = "Boutique créée par notre binôme";
