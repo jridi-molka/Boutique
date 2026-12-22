@@ -2,6 +2,7 @@
 using Boutique.Repositories;
 using Boutique.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Boutique.Services;
 
@@ -140,6 +141,23 @@ public class ProduitService : IProduitService
         _images.Supprimer(image);
         return true;
     }
+    // Recette : comment transformer un Produit en carte (traduisible en SQL)
+    private static Expression<Func<Produit, ProduitCarteViewModel>> VersCarte()
+    {
+        var limiteNouveau = DateTime.Now.AddDays(-14);
+
+        return p => new ProduitCarteViewModel
+        {
+            Id = p.Id,
+            Nom = p.Nom,
+            Prix = p.Prix,
+            Stock = p.Stock,
+            ImageUrl = p.ImageUrl,
+            CategorieNom = p.Categorie!.Nom,
+            EstNouveau = p.DateAjout >= limiteNouveau
+        };
+    }
+
 
     // ---------- CATALOGUE PUBLIC ----------
 
@@ -188,21 +206,10 @@ public class ProduitService : IProduitService
         filtre.Page = Math.Clamp(filtre.Page, 1, Math.Max(1, totalPages));
 
         // 6. On découpe la page et on projette (2e requête SQL : le SELECT)
-        var limiteNouveau = DateTime.Now.AddDays(-14);
-
         var produits = await requete
             .Skip((filtre.Page - 1) * CatalogueViewModel.ProduitsParPage)
             .Take(CatalogueViewModel.ProduitsParPage)
-            .Select(p => new ProduitCarteViewModel
-            {
-                Id = p.Id,
-                Nom = p.Nom,
-                Prix = p.Prix,
-                Stock = p.Stock,
-                ImageUrl = p.ImageUrl,
-                CategorieNom = p.Categorie!.Nom,
-                EstNouveau = p.DateAjout >= limiteNouveau
-            })
+            .Select(VersCarte())
             .ToListAsync();
 
         return new CatalogueViewModel
@@ -212,5 +219,48 @@ public class ProduitService : IProduitService
             TotalProduits = total,
             TotalPages = totalPages
         };
+    }
+    public async Task<ProduitDetailViewModel?> DetailAsync(int id)
+    {
+        var vm = await _repo.Query()
+            .Where(p => p.Id == id)
+            .Select(p => new ProduitDetailViewModel
+            {
+                Id = p.Id,
+                Nom = p.Nom,
+                Description = p.Description,
+                Prix = p.Prix,
+                Stock = p.Stock,
+                ImageUrl = p.ImageUrl,
+                CategorieId = p.CategorieId,
+                CategorieNom = p.Categorie!.Nom,
+                DateAjout = p.DateAjout
+            })
+            .FirstOrDefaultAsync();
+
+        if (vm == null)
+            return null;
+
+        // Vous aimerez aussi : même catégorie, sauf ce produit, en stock d'abord
+        vm.Similaires = await _repo.Query()
+            .Where(p => p.CategorieId == vm.CategorieId && p.Id != id)
+            .OrderByDescending(p => p.Stock > 0)
+            .ThenByDescending(p => p.DateAjout)
+            .Take(4)
+            .Select(VersCarte())
+            .ToListAsync();
+
+        return vm;
+    }
+
+    public async Task<List<ProduitCarteViewModel>> NouveautesAsync(int nombre)
+    {
+        return await _repo.Query()
+            .Where(p => p.Stock > 0)
+            .OrderByDescending(p => p.DateAjout)
+            .ThenBy(p => p.Nom)
+            .Take(nombre)
+            .Select(VersCarte())
+            .ToListAsync();
     }
 }

@@ -22,4 +22,14 @@ public class CatalogueController : Controller
         vm.Categories = await _categories.ListerAsync();
         return View(vm);
     }
+    // GET /Catalogue/Details/5
+    public async Task<IActionResult> Details(int id)
+    {
+        var vm = await _produits.DetailAsync(id);
+        if (vm == null)
+        {
+            return NotFound();
+        }
+        return View(vm);
+    }
 }

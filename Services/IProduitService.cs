@@ -14,4 +14,7 @@ public interface IProduitService
 
     // --- Catalogue public ---
     Task<CatalogueViewModel> CatalogueAsync(CatalogueFiltre filtre);
+
+    Task<ProduitDetailViewModel?> DetailAsync(int id);
+    Task<List<ProduitCarteViewModel>> NouveautesAsync(int nombre);
 }

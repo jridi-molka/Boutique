@@ -1,8 +1,100 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model AccueilViewModel
+
+@{
+    ViewData["Title"] = "Accueil";
+
+    // Une icône pour chaque catégorie (selon son nom)
+    string IconeCategorie(string nom) => nom switch
+    {
+        "Livres" => "bi-book",
+        "Vêtements" => "bi-handbag",
+        "Électronique" => "bi-headphones",
+        "Maison" => "bi-house-heart",
+        _ => "bi-stars"
+    };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- ========== BANNIÈRE ========== -->
+<section class="banniere">
+    <div class="banniere-texte">
+        <span class="sur-titre">Bienvenue au Petit Souk</span>
+        <h1>Des trouvailles qui ont une <em>histoire</em>.</h1>
+        <p>
+            Des objets choisis un par un, pour la maison, le style et les envies du moment.
+            Prenez le temps de flâner, comme dans les ruelles d'un vrai souk.
+        </p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-controller="Catalogue" asp-action="Index" class="btn btn-primary btn-lg">
+                Découvrir le catalogue <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a asp-controller="Catalogue" asp-action="Index" asp-route-Tri="prix-asc" class="btn btn-secondary btn-lg">
+                Petits prix
+            </a>
+        </div>
+    </div>
+
+    <div class="banniere-deco" aria-hidden="true">
+        <span class="forme forme-1"></span>
+        <span class="forme forme-2"></span>
+        <span class="forme forme-3"><i class="bi bi-bag-heart-fill"></i></span>
+    </div>
+</section>
+
+<!-- ========== CATÉGORIES ========== -->
+@if (Model.Categories.Any())
+{
+    <section class="mt-5">
+        <h2 class="mb-3">Flâner par univers</h2>
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+            @foreach (var c in Model.Categories)
+            {
+                <div class="col">
+                    <a asp-controller="Catalogue" asp-action="Index" asp-route-CategorieId="@c.Id" class="tuile-categorie">
+                        <i class="bi @IconeCategorie(c.Nom)"></i>
+                        <span class="tuile-nom">@c.Nom</span>
+                        <small>@c.NbProduits article@(c.NbProduits > 1 ? "s" : "")</small>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- ========== NOUVEAUTÉS ========== -->
+@if (Model.Nouveautes.Any())
+{
+    <section class="mt-5">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <h2 class="mb-0">Fraîchement arrivés</h2>
+            <a asp-controller="Catalogue" asp-action="Index">Tout le catalogue →</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            @foreach (var produit in Model.Nouveautes)
+            {
+                <div class="col">
+                    <partial name="_CarteProduit" model="produit" />
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- ========== NOS PROMESSES ========== -->
+<section class="promesses mt-5">
+    <div class="promesse">
+        <i class="bi bi-gem"></i>
+        <h3>Choisis avec soin</h3>
+        <p>Chaque article est sélectionné pour sa qualité et son caractère.</p>
+    </div>
+    <div class="promesse">
+        <i class="bi bi-truck"></i>
+        <h3>Livré chez vous</h3>
+        <p>Livraison offerte dès 150 DT, partout en Tunisie.</p>
+    </div>
+    <div class="promesse">
+        <i class="bi bi-chat-heart"></i>
+        <h3>À votre écoute</h3>
+        <p>Une question ? Une vraie personne vous répond.</p>
+    </div>
+</section>
