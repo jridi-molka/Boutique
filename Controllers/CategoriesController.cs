@@ -1,9 +1,11 @@
 ﻿using Boutique.Services;
 using Boutique.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Boutique.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class CategoriesController : Controller
 {
     private readonly ICategorieService _service;

@@ -16,7 +16,7 @@
 
     <!-- Polices : Fraunces (titres) et DM Sans (texte) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" />
 
     <!-- Icônes Bootstrap -->
@@ -70,24 +70,27 @@
                         <li class="nav-item">
                             <a class="nav-link @Actif("Home", "APropos")" asp-controller="Home" asp-action="APropos">À propos</a>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle @Actif("Categories")@Actif("Produits")" href="#" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">
-                                Administration
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Categories" asp-action="Index">
-                                        <i class="bi bi-tags"></i>Catégories
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Produits" asp-action="Index">
-                                        <i class="bi bi-box-seam"></i>Produits
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @Actif("Categories")@Actif("Produits")" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    Administration
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Categories" asp-action="Index">
+                                            <i class="bi bi-tags"></i>Catégories
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Produits" asp-action="Index">
+                                            <i class="bi bi-box-seam"></i>Produits
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
                     </ul>
 
                     <!-- Panier et connexion, à droite -->
@@ -96,9 +99,7 @@
                             <i class="bi bi-bag"></i>
                             <span class="pastille">0</span>
                         </a>
-                        <a class="btn btn-primary btn-sm rounded-pill px-3" asp-controller="Compte" asp-action="Login">
-                            <i class="bi bi-person me-1"></i>Connexion
-                        </a>
+                        <partial name="_ConnexionPartial" />
                     </div>
 
                 </div>

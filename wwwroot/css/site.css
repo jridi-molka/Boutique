@@ -1042,3 +1042,127 @@ a {
         grid-template-columns: 1fr;
     }
 }
+/* ---------- 22. Pages de connexion et d'inscription ---------- */
+.carte-auth {
+    max-width: 440px;
+    margin: 2rem auto;
+    background: #fff;
+    border: 1px solid var(--souk-bordure);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    box-shadow: var(--souk-ombre);
+}
+
+    .carte-auth .marque-logo {
+        width: 56px;
+        height: 56px;
+        font-size: 1.6rem;
+    }
+/* ---------- 23. Boutons et menu de compte ---------- */
+.btn-outline-souk {
+    --bs-btn-color: var(--souk-terracotta);
+    --bs-btn-border-color: var(--souk-terracotta);
+    --bs-btn-hover-bg: var(--souk-terracotta);
+    --bs-btn-hover-border-color: var(--souk-terracotta);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--souk-terracotta-fonce);
+    --bs-btn-active-color: #fff;
+    border-width: 1.5px;
+}
+
+.bouton-profil {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: 1px solid var(--souk-bordure);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem 0.2rem 0.2rem;
+    color: var(--souk-encre);
+    font-weight: 500;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .bouton-profil:hover,
+    .bouton-profil[aria-expanded="true"] {
+        border-color: var(--souk-terracotta);
+        box-shadow: 0 0 0 3px rgba(200, 85, 61, 0.12);
+    }
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--souk-terracotta);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+}
+
+.avatar-admin {
+    background: var(--souk-olive);
+}
+
+.avatar-grand {
+    width: 48px;
+    height: 48px;
+    font-size: 1rem;
+}
+
+.menu-profil {
+    min-width: 270px;
+}
+
+.menu-profil-entete {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem 0.9rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--souk-bordure);
+}
+
+.badge-role {
+    display: inline-block;
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--souk-sable);
+    color: var(--souk-terracotta);
+}
+
+    .badge-role.role-admin {
+        background: var(--souk-olive);
+        color: #fff;
+    }
+
+.item-deconnexion {
+    color: var(--souk-terracotta);
+}
+
+    .item-deconnexion i {
+        color: var(--souk-terracotta) !important;
+    }
+
+/* ---------- 24. Inscription ---------- */
+.carte-auth-large {
+    max-width: 560px;
+}
+
+.btn-voir-mdp {
+    border: 1px solid var(--souk-bordure);
+    border-left: 0;
+    background: #fff;
+    color: var(--souk-gris);
+}
+
+    .btn-voir-mdp:hover {
+        color: var(--souk-terracotta);
+        background: var(--souk-sable);
+    }

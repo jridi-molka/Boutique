@@ -1,0 +1,75 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Boutique.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var utilisateur = await UserManager.GetUserAsync(User);
+    var prenom = utilisateur?.Prenom ?? "vous";
+    var nomComplet = $"{utilisateur?.Prenom} {utilisateur?.Nom}".Trim();
+    var initiales = $"{utilisateur?.Prenom?.FirstOrDefault()}{utilisateur?.Nom?.FirstOrDefault()}".ToUpper();
+    var estAdmin = User.IsInRole("Admin");
+
+    <div class="dropdown">
+        <button class="bouton-profil" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                aria-label="Menu de mon compte">
+            <span class="avatar @(estAdmin ? "avatar-admin" : "")">@initiales</span>
+            <span class="d-none d-xl-inline">@prenom</span>
+            <i class="bi bi-chevron-down small"></i>
+        </button>
+
+        <div class="dropdown-menu dropdown-menu-end menu-profil">
+
+            <!-- Carte d'identité -->
+            <div class="menu-profil-entete">
+                <span class="avatar avatar-grand @(estAdmin ? "avatar-admin" : "")">@initiales</span>
+                <div>
+                    <div class="fw-bold">@nomComplet</div>
+                    <div class="small text-muted">@utilisateur?.Email</div>
+                    <span class="badge-role @(estAdmin ? "role-admin" : "")">
+                        @(estAdmin ? "Administratrice" : "Cliente")
+                    </span>
+                </div>
+            </div>
+
+            <!-- Liens -->
+            <a class="dropdown-item" asp-controller="Panier" asp-action="Index">
+                <i class="bi bi-bag"></i>Mon panier
+            </a>
+            <a class="dropdown-item" asp-controller="Commandes" asp-action="MesCommandes">
+                <i class="bi bi-receipt"></i>Mes commandes
+            </a>
+
+            @if (estAdmin)
+            {
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" asp-controller="Categories" asp-action="Index">
+                    <i class="bi bi-tags"></i>Gérer les catégories
+                </a>
+                <a class="dropdown-item" asp-controller="Produits" asp-action="Index">
+                    <i class="bi bi-box-seam"></i>Gérer les produits
+                </a>
+            }
+
+            <div class="dropdown-divider"></div>
+
+            <!-- Déconnexion -->
+            <form asp-controller="Compte" asp-action="Logout" method="post">
+                <button type="submit" class="dropdown-item item-deconnexion">
+                    <i class="bi bi-box-arrow-right"></i>Se déconnecter
+                </button>
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <a class="btn btn-outline-souk btn-sm rounded-pill px-3 d-none d-sm-inline-block"
+       asp-controller="Compte" asp-action="Register">
+        Créer un compte
+    </a>
+    <a class="btn btn-primary btn-sm rounded-pill px-3" asp-controller="Compte" asp-action="Login">
+        <i class="bi bi-person me-1"></i>Connexion
+    </a>
+}

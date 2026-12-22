@@ -1,10 +1,12 @@
 ﻿using Boutique.Services;
 using Boutique.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Boutique.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class ProduitsController : Controller
 {
     private readonly IProduitService _produits;

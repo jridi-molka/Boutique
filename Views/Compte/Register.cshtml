@@ -1,46 +1,83 @@
 ﻿@model Boutique.ViewModels.RegisterViewModel
 @{
-    ViewData["Title"] = "Inscription";
+    ViewData["Title"] = "Créer un compte";
 }
 
-<h2>Inscription</h2>
-
-<form asp-action="Register" method="post" class="col-md-5">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-    <div class="mb-3">
-        <label asp-for="Nom" class="form-label"></label>
-        <input asp-for="Nom" class="form-control" />
-        <span asp-validation-for="Nom" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Prenom" class="form-label"></label>
-        <input asp-for="Prenom" class="form-control" />
-        <span asp-validation-for="Prenom" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Adresse" class="form-label"></label>
-        <input asp-for="Adresse" class="form-control" />
-        <span asp-validation-for="Adresse" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="MotDePasse" class="form-label"></label>
-        <input asp-for="MotDePasse" class="form-control" />
-        <span asp-validation-for="MotDePasse" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Confirmation" class="form-label"></label>
-        <input asp-for="Confirmation" class="form-control" />
-        <span asp-validation-for="Confirmation" class="text-danger"></span>
+<div class="carte-auth carte-auth-large">
+    <div class="text-center mb-4">
+        <span class="marque-logo mx-auto mb-3"><i class="bi bi-bag-heart-fill"></i></span>
+        <h1 class="h2 mb-1">Rejoignez le Petit Souk</h1>
+        <p class="text-muted mb-0">Un compte pour garder votre panier, suivre vos commandes et flâner à votre rythme.</p>
     </div>
 
-    <button type="submit" class="btn btn-primary">S'inscrire</button>
-</form>
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <!-- Prénom + Nom côte à côte -->
+        <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+                <label asp-for="Prenom" class="form-label"></label>
+                <input asp-for="Prenom" class="form-control" placeholder="Sara" autocomplete="given-name" />
+                <span asp-validation-for="Prenom" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Nom" class="form-label"></label>
+                <input asp-for="Nom" class="form-control" placeholder="Ben Ali" autocomplete="family-name" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input asp-for="Email" class="form-control" placeholder="vous@exemple.com" autocomplete="email" />
+            </div>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Adresse" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                <input asp-for="Adresse" class="form-control" placeholder="Rue, ville, code postal" autocomplete="street-address" />
+            </div>
+            <div class="form-text">Facultatif : on pourra la proposer au moment de la commande.</div>
+            <span asp-validation-for="Adresse" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="MotDePasse" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input asp-for="MotDePasse" class="form-control" autocomplete="new-password" />
+                <button type="button" class="btn btn-voir-mdp" data-voir-mdp="MotDePasse" aria-label="Afficher le mot de passe">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+            <div class="form-text">6 caractères minimum, avec au moins un chiffre.</div>
+            <span asp-validation-for="MotDePasse" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Confirmation" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input asp-for="Confirmation" class="form-control" autocomplete="new-password" />
+            </div>
+            <span asp-validation-for="Confirmation" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+            <i class="bi bi-stars me-1"></i>Créer mon compte
+        </button>
+    </form>
+
+    <p class="text-center mt-4 mb-0">
+        Déjà inscrite ?
+        <a asp-action="Login">Se connecter</a>
+    </p>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

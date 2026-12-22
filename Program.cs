@@ -31,6 +31,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Compte/Login";
     options.AccessDeniedPath = "/Compte/AccesRefuse";
+    options.LogoutPath = "/Compte/Logout";  
 });
 
 // Repository générique : pour n'importe quel T

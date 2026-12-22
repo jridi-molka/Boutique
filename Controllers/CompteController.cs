@@ -17,11 +17,13 @@ public class CompteController : Controller
         _signInManager = signInManager;
     }
 
-    // Affiche le formulaire d'inscription
+    // ---------- INSCRIPTION ----------
+
+    // GET /Compte/Register : affiche le formulaire d'inscription
     [HttpGet]
     public IActionResult Register() => View();
 
-    // Traite le formulaire d'inscription
+    // POST /Compte/Register : traite le formulaire d'inscription
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
@@ -43,6 +45,8 @@ public class CompteController : Controller
         {
             await _userManager.AddToRoleAsync(user, "Client");
             await _signInManager.SignInAsync(user, isPersistent: false);
+
+            TempData["Message"] = $"Bienvenue au Petit Souk, {user.Prenom} ! Votre compte est prêt.";
             return RedirectToAction("Index", "Home");
         }
 
@@ -52,6 +56,9 @@ public class CompteController : Controller
         return View(model);
     }
 
+    // ---------- CONNEXION ----------
+
+    // GET /Compte/Login
     [HttpGet]
     public IActionResult Login(string? returnUrl = null)
     {
@@ -59,6 +66,7 @@ public class CompteController : Controller
         return View();
     }
 
+    // POST /Compte/Login
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
@@ -71,6 +79,9 @@ public class CompteController : Controller
 
         if (resultat.Succeeded)
         {
+            var utilisateur = await _userManager.FindByEmailAsync(model.Email);
+            TempData["Message"] = $"Bon retour parmi nous, {utilisateur?.Prenom} !";
+
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return Redirect(returnUrl);
             return RedirectToAction("Index", "Home");
@@ -80,13 +91,27 @@ public class CompteController : Controller
         return View(model);
     }
 
+    // ---------- DÉCONNEXION ----------
+
+    // POST /Compte/Logout
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
+        // On lit le prénom AVANT de déconnecter (après, l'utilisateur est inconnu)
+        var utilisateur = await _userManager.GetUserAsync(User);
+
         await _signInManager.SignOutAsync();
+
+        TempData["Message"] = $"À bientôt, {utilisateur?.Prenom} ! Votre panier vous attendra.";
         return RedirectToAction("Index", "Home");
     }
 
-    public IActionResult AccesRefuse() => Content("Accès refusé.");
+    // ---------- ACCÈS REFUSÉ ----------
+
+    // GET /Compte/AccesRefuse
+    public IActionResult AccesRefuse()
+    {
+        return View();
+    }
 }
