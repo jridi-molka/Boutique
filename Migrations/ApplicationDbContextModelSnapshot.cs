@@ -129,6 +129,32 @@ namespace Boutique.Migrations
                         .IsUnique();
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Romans, BD et livres techniques",
+                            Nom = "Livres"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "T-shirts, pulls et accessoires",
+                            Nom = "Vêtements"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Audio, informatique et gadgets",
+                            Nom = "Électronique"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Décoration et cuisine",
+                            Nom = "Maison"
+                        });
                 });
 
             modelBuilder.Entity("Boutique.Models.Commande", b =>
@@ -269,6 +295,88 @@ namespace Boutique.Migrations
                     b.HasIndex("CategorieId");
 
                     b.ToTable("Produits");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategorieId = 1,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Le classique de Saint-Exupéry",
+                            Nom = "Le Petit Prince",
+                            Prix = 25.00m,
+                            Stock = 40
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategorieId = 1,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Guide complet pour débutants",
+                            Nom = "Apprendre C# et .NET",
+                            Prix = 89.90m,
+                            Stock = 15
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategorieId = 2,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "100 % coton, plusieurs tailles",
+                            Nom = "T-shirt coton",
+                            Prix = 30.00m,
+                            Stock = 100
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CategorieId = 2,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Chaud et confortable",
+                            Nom = "Pull en laine",
+                            Prix = 80.00m,
+                            Stock = 25
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CategorieId = 3,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Bluetooth, 20 h d'autonomie",
+                            Nom = "Écouteurs sans fil",
+                            Prix = 120.00m,
+                            Stock = 30
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CategorieId = 3,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Rétroéclairé, switches rouges",
+                            Nom = "Clavier mécanique",
+                            Prix = 150.00m,
+                            Stock = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CategorieId = 4,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "350 ml, passe au lave-vaisselle",
+                            Nom = "Mug céramique",
+                            Prix = 15.00m,
+                            Stock = 60
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CategorieId = 4,
+                            DateAjout = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "LED, 3 intensités",
+                            Nom = "Lampe de bureau",
+                            Prix = 65.00m,
+                            Stock = 0
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

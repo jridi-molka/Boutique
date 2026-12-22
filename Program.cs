@@ -29,6 +29,12 @@ builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
 var app = builder.Build();
 
+// Créer les rôles et le compte admin au démarrage
+using (var scope = app.Services.CreateScope())
+{
+    await DbInitializer.InitialiserAsync(scope.ServiceProvider);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
