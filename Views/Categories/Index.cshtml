@@ -1,0 +1,42 @@
+﻿@model IEnumerable<CategorieViewModel>
+
+@{
+    ViewData["Title"] = "Catégories";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Catégories</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Nouvelle catégorie</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucune catégorie pour le moment.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(c => c.Nom)</th>
+                <th>@Html.DisplayNameFor(c => c.Description)</th>
+                <th>@Html.DisplayNameFor(c => c.NbProduits)</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var categorie in Model)
+            {
+                <tr>
+                    <td>@categorie.Nom</td>
+                    <td>@categorie.Description</td>
+                    <td>@categorie.NbProduits</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@categorie.Id" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@categorie.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

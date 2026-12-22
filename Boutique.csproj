@@ -9,8 +9,6 @@
   <ItemGroup>
     <Folder Include="Controllers\Api\" />
     <Folder Include="Dtos\" />
-    <Folder Include="Services\" />
-    <Folder Include="ViewModels\" />
   </ItemGroup>
 
   <ItemGroup>
