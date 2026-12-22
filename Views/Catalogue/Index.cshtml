@@ -1,0 +1,125 @@
+﻿@model CatalogueViewModel
+
+@{
+    ViewData["Title"] = "Catalogue";
+    var f = Model.Filtre;
+    var categorieChoisie = Model.Categories.FirstOrDefault(c => c.Id == f.CategorieId);
+    var filtresActifs = f.CategorieId.HasValue || !string.IsNullOrWhiteSpace(f.Recherche)
+                        || f.PrixMin.HasValue || f.PrixMax.HasValue;
+}
+
+<!-- En-tête -->
+<section class="entete-catalogue">
+    <span class="sur-titre">Le Petit Souk</span>
+    <h1>@(categorieChoisie?.Nom ?? "Toutes nos trouvailles")</h1>
+    <p>@(categorieChoisie?.Description ?? "Des objets choisis un par un, pour la maison, le style et les envies du moment.")</p>
+</section>
+
+<div class="row g-4">
+
+    <!-- ========== FILTRES (colonne gauche) ========== -->
+    <aside class="col-lg-3">
+        <form id="formFiltres" asp-action="Index" method="get" class="panneau-filtres">
+
+            <!-- Recherche -->
+            <div class="mb-4">
+                <label for="Recherche" class="titre-filtre">Rechercher</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="search" id="Recherche" name="Recherche" value="@f.Recherche"
+                           class="form-control" placeholder="Un mug, un pull…" />
+                </div>
+            </div>
+
+            <!-- Catégories -->
+            <div class="mb-4">
+                <span class="titre-filtre">Catégories</span>
+                <div class="liste-categories">
+                    <label class="choix-categorie">
+                        <input type="radio" name="CategorieId" value="" @(f.CategorieId == null ? "checked" : "") />
+                        <span>Toutes</span>
+                    </label>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <label class="choix-categorie">
+                            <input type="radio" name="CategorieId" value="@c.Id" @(f.CategorieId == c.Id ? "checked" : "") />
+                            <span>@c.Nom</span>
+                            <small>@c.NbProduits</small>
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <!-- Prix -->
+            <div class="mb-4">
+                <span class="titre-filtre">Prix (DT)</span>
+                <div class="d-flex gap-2 align-items-center">
+                    <input type="number" name="PrixMin" value="@f.PrixMin" min="0" step="1"
+                           class="form-control" placeholder="Min" aria-label="Prix minimum" />
+                    <span class="text-muted">–</span>
+                    <input type="number" name="PrixMax" value="@f.PrixMax" min="0" step="1"
+                           class="form-control" placeholder="Max" aria-label="Prix maximum" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel me-1"></i>Appliquer</button>
+
+            @if (filtresActifs)
+            {
+                <a asp-action="Index" class="btn btn-link w-100 mt-1">Effacer les filtres</a>
+            }
+        </form>
+    </aside>
+
+    <!-- ========== RÉSULTATS (colonne droite) ========== -->
+    <section class="col-lg-9">
+
+        <!-- Barre : nombre de résultats + tri -->
+        <div class="barre-resultats">
+            <span>
+                <strong>@Model.TotalProduits</strong> produit@(Model.TotalProduits > 1 ? "s" : "")
+                @if (!string.IsNullOrWhiteSpace(f.Recherche))
+                {
+                    <text>pour « @f.Recherche »</text>
+                }
+            </span>
+
+            <div class="d-flex align-items-center gap-2">
+                <label for="Tri" class="text-muted small mb-0">Trier par</label>
+                <select id="Tri" name="Tri" form="formFiltres" class="form-select form-select-sm w-auto"
+                        onchange="this.form.submit()">
+                    <option value="recent" selected="@(f.Tri == "recent")">Nouveautés</option>
+                    <option value="prix-asc" selected="@(f.Tri == "prix-asc")">Prix croissant</option>
+                    <option value="prix-desc" selected="@(f.Tri == "prix-desc")">Prix décroissant</option>
+                    <option value="nom" selected="@(f.Tri == "nom")">Nom (A → Z)</option>
+                </select>
+            </div>
+        </div>
+
+        @if (!Model.Produits.Any())
+        {
+            <!-- Aucun résultat -->
+            <div class="etat-vide">
+                <i class="bi bi-binoculars"></i>
+                <h3>Rien trouvé… pour l'instant !</h3>
+                <p>Essayez un autre mot, une autre catégorie ou une fourchette de prix plus large.</p>
+                <a asp-action="Index" class="btn btn-primary">Voir tout le catalogue</a>
+            </div>
+        }
+        else
+        {
+            <!-- La grille de cartes -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+                @foreach (var produit in Model.Produits)
+                {
+                    <div class="col">
+                        <partial name="_CarteProduit" model="produit" />
+                    </div>
+                }
+            </div>
+
+            <partial name="_Pagination" model="Model" />
+        }
+
+    </section>
+</div>

@@ -140,4 +140,77 @@ public class ProduitService : IProduitService
         _images.Supprimer(image);
         return true;
     }
+
+    // ---------- CATALOGUE PUBLIC ----------
+
+    public async Task<CatalogueViewModel> CatalogueAsync(CatalogueFiltre filtre)
+    {
+        // 1. On part de TOUS les produits (rien n'est encore exécuté)
+        IQueryable<Produit> requete = _repo.Query();
+
+        // 2. On ajoute les filtres, seulement s'ils sont remplis
+        if (filtre.CategorieId.HasValue)
+        {
+            requete = requete.Where(p => p.CategorieId == filtre.CategorieId.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filtre.Recherche))
+        {
+            var mot = filtre.Recherche.Trim();
+            requete = requete.Where(p => p.Nom.Contains(mot)
+                                      || (p.Description != null && p.Description.Contains(mot)));
+        }
+
+        if (filtre.PrixMin.HasValue)
+        {
+            requete = requete.Where(p => p.Prix >= filtre.PrixMin.Value);
+        }
+
+        if (filtre.PrixMax.HasValue)
+        {
+            requete = requete.Where(p => p.Prix <= filtre.PrixMax.Value);
+        }
+
+        // 3. On compte les résultats (1re requête SQL : un COUNT)
+        var total = await requete.CountAsync();
+
+        // 4. On trie
+        requete = filtre.Tri switch
+        {
+            "prix-asc" => requete.OrderBy(p => p.Prix),
+            "prix-desc" => requete.OrderByDescending(p => p.Prix),
+            "nom" => requete.OrderBy(p => p.Nom),
+            _ => requete.OrderByDescending(p => p.DateAjout)   // "recent" par défaut
+        };
+
+        // 5. On calcule la pagination
+        var totalPages = (int)Math.Ceiling(total / (double)CatalogueViewModel.ProduitsParPage);
+        filtre.Page = Math.Clamp(filtre.Page, 1, Math.Max(1, totalPages));
+
+        // 6. On découpe la page et on projette (2e requête SQL : le SELECT)
+        var limiteNouveau = DateTime.Now.AddDays(-14);
+
+        var produits = await requete
+            .Skip((filtre.Page - 1) * CatalogueViewModel.ProduitsParPage)
+            .Take(CatalogueViewModel.ProduitsParPage)
+            .Select(p => new ProduitCarteViewModel
+            {
+                Id = p.Id,
+                Nom = p.Nom,
+                Prix = p.Prix,
+                Stock = p.Stock,
+                ImageUrl = p.ImageUrl,
+                CategorieNom = p.Categorie!.Nom,
+                EstNouveau = p.DateAjout >= limiteNouveau
+            })
+            .ToListAsync();
+
+        return new CatalogueViewModel
+        {
+            Filtre = filtre,
+            Produits = produits,
+            TotalProduits = total,
+            TotalPages = totalPages
+        };
+    }
 }

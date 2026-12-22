@@ -1,0 +1,45 @@
+﻿@model CatalogueViewModel
+
+@if (Model.TotalPages > 1)
+{
+    var f = Model.Filtre;
+
+    <nav aria-label="Pages du catalogue" class="mt-5">
+        <ul class="pagination pagination-souk justify-content-center">
+
+            <!-- Précédent -->
+            <li class="page-item @(Model.APagePrecedente ? "" : "disabled")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-CategorieId="@f.CategorieId" asp-route-Recherche="@f.Recherche"
+                   asp-route-PrixMin="@f.PrixMin" asp-route-PrixMax="@f.PrixMax"
+                   asp-route-Tri="@f.Tri" asp-route-Page="@(f.Page - 1)"
+                   aria-label="Page précédente">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+
+            <!-- Numéros -->
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == f.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-CategorieId="@f.CategorieId" asp-route-Recherche="@f.Recherche"
+                       asp-route-PrixMin="@f.PrixMin" asp-route-PrixMax="@f.PrixMax"
+                       asp-route-Tri="@f.Tri" asp-route-Page="@i">@i</a>
+                </li>
+            }
+
+            <!-- Suivant -->
+            <li class="page-item @(Model.APageSuivante ? "" : "disabled")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-CategorieId="@f.CategorieId" asp-route-Recherche="@f.Recherche"
+                   asp-route-PrixMin="@f.PrixMin" asp-route-PrixMax="@f.PrixMax"
+                   asp-route-Tri="@f.Tri" asp-route-Page="@(f.Page + 1)"
+                   aria-label="Page suivante">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}

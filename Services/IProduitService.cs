@@ -12,5 +12,6 @@ public interface IProduitService
     Task<bool> ModifierAsync(ProduitFormViewModel vm);
     Task<bool> SupprimerAsync(int id);
 
-    // --- Catalogue public : on ajoutera les méthodes dans la partie 2 ---
+    // --- Catalogue public ---
+    Task<CatalogueViewModel> CatalogueAsync(CatalogueFiltre filtre);
 }

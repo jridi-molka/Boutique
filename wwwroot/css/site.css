@@ -454,3 +454,311 @@ a {
     border: 2px dashed var(--souk-bordure);
     background: var(--souk-sable);
 }
+/* ---------- 13. Catalogue : en-tête ---------- */
+.entete-catalogue {
+    background: var(--souk-sable);
+    border-radius: var(--souk-rayon);
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+    .entete-catalogue::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: var(--souk-terracotta);
+        opacity: 0.08;
+    }
+
+    .entete-catalogue h1 {
+        font-size: 2.4rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .entete-catalogue p {
+        color: var(--souk-gris);
+        max-width: 560px;
+        margin: 0;
+    }
+
+.sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--souk-terracotta);
+}
+
+/* ---------- 14. Catalogue : filtres ---------- */
+.panneau-filtres {
+    background: #fff;
+    border: 1px solid var(--souk-bordure);
+    border-radius: var(--souk-rayon);
+    padding: 1.5rem;
+    position: sticky;
+    top: 110px;
+}
+
+.titre-filtre {
+    display: block;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.liste-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.choix-categorie {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+    .choix-categorie:hover {
+        background: var(--souk-sable);
+    }
+
+    .choix-categorie input {
+        accent-color: var(--souk-terracotta);
+    }
+
+    .choix-categorie small {
+        margin-left: auto;
+        color: var(--souk-gris);
+        background: var(--souk-sable);
+        border-radius: 999px;
+        padding: 0 0.5rem;
+    }
+
+    .choix-categorie:has(input:checked) {
+        background: var(--souk-sable);
+        color: var(--souk-terracotta);
+        font-weight: 700;
+    }
+
+.input-group-text {
+    background: var(--souk-sable);
+    border-color: var(--souk-bordure);
+}
+
+/* ---------- 15. Catalogue : barre de résultats ---------- */
+.barre-resultats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--souk-bordure);
+}
+
+/* ---------- 16. Carte produit ---------- */
+.carte-produit {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--souk-bordure);
+    border-radius: var(--souk-rayon);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .carte-produit:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--souk-ombre);
+    }
+
+.carte-image {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--souk-sable);
+    overflow: hidden;
+}
+
+    .carte-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+.carte-produit:hover .carte-image img {
+    transform: scale(1.06);
+}
+
+.carte-badges {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: flex-start;
+}
+
+.badge-souk {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.badge-nouveau {
+    background: var(--souk-olive);
+    color: #fff;
+}
+
+.badge-dernier {
+    background: var(--souk-or);
+    color: var(--souk-encre);
+}
+
+.badge-rupture {
+    background: #fff;
+    color: var(--souk-terracotta);
+}
+
+.carte-corps {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.carte-categorie {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--souk-gris);
+}
+
+.carte-titre {
+    font-size: 1.05rem;
+    margin: 0.3rem 0 0.8rem;
+}
+
+    .carte-titre a {
+        color: var(--souk-encre);
+        text-decoration: none;
+    }
+
+        .carte-titre a:hover {
+            color: var(--souk-terracotta);
+        }
+
+.carte-pied {
+    margin-top: auto; /* colle le prix en bas, même si le nom est court */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.carte-prix {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+    .carte-prix small {
+        font-size: 0.75rem;
+        color: var(--souk-gris);
+    }
+
+.btn-ajout {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--souk-terracotta);
+    color: #fff;
+    font-size: 1.1rem;
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+    .btn-ajout:hover:not(:disabled) {
+        background: var(--souk-terracotta-fonce);
+        transform: scale(1.1) rotate(-8deg);
+    }
+
+    .btn-ajout:disabled {
+        background: var(--souk-bordure);
+        color: var(--souk-gris);
+        cursor: not-allowed;
+    }
+
+.carte-produit.epuise .carte-image img {
+    filter: grayscale(0.7);
+    opacity: 0.75;
+}
+
+/* ---------- 17. État vide ---------- */
+.etat-vide {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: #fff;
+    border: 2px dashed var(--souk-bordure);
+    border-radius: var(--souk-rayon);
+}
+
+    .etat-vide i {
+        font-size: 3rem;
+        color: var(--souk-or);
+    }
+
+    .etat-vide h3 {
+        margin: 1rem 0 0.5rem;
+    }
+
+    .etat-vide p {
+        color: var(--souk-gris);
+    }
+
+/* ---------- 18. Pagination ---------- */
+.pagination-souk {
+    gap: 0.4rem;
+}
+
+    .pagination-souk .page-link {
+        border: 1px solid var(--souk-bordure);
+        border-radius: 10px !important;
+        color: var(--souk-encre);
+        min-width: 42px;
+        text-align: center;
+    }
+
+        .pagination-souk .page-link:hover {
+            background: var(--souk-sable);
+            color: var(--souk-terracotta);
+        }
+
+    .pagination-souk .active .page-link {
+        background: var(--souk-terracotta);
+        border-color: var(--souk-terracotta);
+        color: #fff;
+    }
+
+@media (max-width: 991.98px) {
+    .panneau-filtres {
+        position: static;
+    }
+}
