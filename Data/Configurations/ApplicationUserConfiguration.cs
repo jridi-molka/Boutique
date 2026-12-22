@@ -11,6 +11,7 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
         builder.Property(u => u.Nom).IsRequired().HasMaxLength(100);
         builder.Property(u => u.Prenom).IsRequired().HasMaxLength(100);
         builder.Property(u => u.Adresse).HasMaxLength(300);
-        builder.Property(u => u.DateInscription).HasDefaultValue(DateTime.UtcNow);
+        builder.Property(u => u.DateInscription)
+       .HasDefaultValueSql("GETDATE()");
     }
 }
