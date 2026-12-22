@@ -1,31 +1,430 @@
+/* =========================================================
+   LE PETIT SOUK : feuille de style principale
+   Pour changer l'ambiance, modifiez seulement les couleurs
+   de la section 1.
+   ========================================================= */
+
+/* ---------- 1. Palette et réglages ---------- */
+:root {
+    --souk-terracotta: #c8553d;
+    --souk-terracotta-fonce: #a8432e;
+    --souk-sable: #f7f1e8;
+    --souk-creme: #fffcf7;
+    --souk-olive: #2f3e2e;
+    --souk-olive-clair: #5c6b4f;
+    --souk-or: #e0a458;
+    --souk-encre: #2b2622;
+    --souk-gris: #7a716a;
+    --souk-bordure: #eadfce;
+    --souk-rayon: 14px;
+    --souk-ombre: 0 10px 30px rgba(43, 38, 34, 0.08);
+}
+
+/* ---------- 2. Base ---------- */
 html {
-  font-size: 14px;
+    font-size: 15px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--souk-creme);
+    color: var(--souk-encre);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1 {
+    margin-bottom: 1.25rem;
+}
+
+a {
+    color: var(--souk-terracotta);
+}
+
+    a:hover {
+        color: var(--souk-terracotta-fonce);
+    }
+
+::selection {
+    background: var(--souk-or);
+    color: var(--souk-encre);
+}
+
+.contenu {
+    flex: 1; /* pousse le pied de page tout en bas */
+}
+
+/* ---------- 3. Bandeau d'annonce ---------- */
+.bandeau-annonce {
+    background: var(--souk-olive);
+    color: #f3ecdf;
+    font-size: 0.82rem;
+    padding: 0.45rem 0;
+    letter-spacing: 0.02em;
+}
+
+    .bandeau-annonce i {
+        color: var(--souk-or);
+        margin-right: 0.4rem;
+    }
+
+/* ---------- 4. En-tête ---------- */
+.entete {
+    background: rgba(255, 252, 247, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--souk-bordure);
+}
+
+.navbar {
+    padding: 0.8rem 0;
+}
+
+/* Logo */
+.marque {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+}
+
+.marque-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--souk-terracotta);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    transform: rotate(-6deg);
+    box-shadow: 0 6px 14px rgba(200, 85, 61, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.marque:hover .marque-logo {
+    transform: rotate(0deg) scale(1.06);
+}
+
+.marque-texte {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.marque-nom {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--souk-encre);
+}
+
+.marque-slogan {
+    font-size: 0.72rem;
+    color: var(--souk-gris);
+}
+
+/* Liens du menu, avec un trait qui se dessine au survol */
+.navbar .nav-link {
+    color: var(--souk-encre);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0.9rem !important;
+}
+
+    .navbar .nav-link:not(.dropdown-toggle)::after {
+        content: "";
+        position: absolute;
+        left: 0.9rem;
+        right: 0.9rem;
+        bottom: 0.2rem;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--souk-terracotta);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+    }
+
+    .navbar .nav-link:hover::after,
+    .navbar .nav-link.active::after {
+        transform: scaleX(1);
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+        color: var(--souk-terracotta);
+    }
+
+/* Menu déroulant */
+.dropdown-menu {
+    border: 1px solid var(--souk-bordure);
+    border-radius: var(--souk-rayon);
+    box-shadow: var(--souk-ombre);
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+}
+
+    .dropdown-item i {
+        color: var(--souk-olive-clair);
+        margin-right: 0.55rem;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+        background: var(--souk-sable);
+        color: var(--souk-terracotta);
+    }
+
+/* Bouton panier rond + pastille */
+.btn-icone {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--souk-sable);
+    color: var(--souk-encre);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .btn-icone:hover {
+        background: var(--souk-terracotta);
+        color: #fff;
+    }
+
+.pastille {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--souk-or);
+    color: var(--souk-encre);
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+/* ---------- 5. Boutons ---------- */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--souk-terracotta);
+    --bs-btn-border-color: var(--souk-terracotta);
+    --bs-btn-hover-bg: var(--souk-terracotta-fonce);
+    --bs-btn-hover-border-color: var(--souk-terracotta-fonce);
+    --bs-btn-active-bg: var(--souk-terracotta-fonce);
+    --bs-btn-active-border-color: var(--souk-terracotta-fonce);
+    --bs-btn-focus-shadow-rgb: 200, 85, 61;
+}
+
+.btn-secondary {
+    --bs-btn-bg: #fff;
+    --bs-btn-color: var(--souk-encre);
+    --bs-btn-border-color: var(--souk-bordure);
+    --bs-btn-hover-bg: var(--souk-sable);
+    --bs-btn-hover-color: var(--souk-encre);
+    --bs-btn-hover-border-color: var(--souk-bordure);
+    --bs-btn-active-bg: var(--souk-sable);
+    --bs-btn-active-color: var(--souk-encre);
+}
+
+/* ---------- 6. Formulaires ---------- */
+.form-label {
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: var(--souk-bordure);
+    padding: 0.6rem 0.85rem;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--souk-terracotta);
+        box-shadow: 0 0 0 0.2rem rgba(200, 85, 61, 0.15);
+    }
+
+/* ---------- 7. Tableaux ---------- */
+.table {
+    --bs-table-bg: #fff;
+    --bs-table-striped-bg: var(--souk-sable);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--souk-rayon);
+    overflow: hidden;
+    box-shadow: var(--souk-ombre);
+}
+
+    .table thead th {
+        background: var(--souk-olive);
+        color: #f3ecdf;
+        font-weight: 500;
+        border: 0;
+        padding: 0.85rem 1rem;
+    }
+
+    .table td {
+        padding: 0.85rem 1rem;
+        border-color: var(--souk-bordure);
+    }
+
+/* ---------- 8. Cartes ---------- */
+.card {
+    border: 1px solid var(--souk-bordure);
+    border-radius: var(--souk-rayon);
+    box-shadow: var(--souk-ombre);
+}
+
+/* ---------- 9. Messages (TempData) ---------- */
+.alert {
+    border: 0;
+    border-left: 4px solid;
+    border-radius: var(--souk-rayon);
+    animation: apparition 0.4s ease;
+}
+
+.alert-success {
+    background: #eef5ea;
+    color: #2f5d2a;
+    border-left-color: #5c9a52;
+}
+
+.alert-danger {
+    background: #fbecea;
+    color: #8a2f22;
+    border-left-color: var(--souk-terracotta);
+}
+
+.alert-warning {
+    background: #fdf4e4;
+    color: #7a5212;
+    border-left-color: var(--souk-or);
+}
+
+.alert-info {
+    background: #eef2f4;
+    color: #2d4a57;
+    border-left-color: #6a95a8;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- 10. Pied de page ---------- */
+.pied {
+    background: var(--souk-olive);
+    color: #d9d2c3;
+    padding: 3rem 0 1.5rem;
+    margin-top: 3rem;
+}
+
+    .pied h5 {
+        font-family: 'Fraunces', Georgia, serif;
+        color: #fff;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .pied a {
+        color: #d9d2c3;
+        text-decoration: none;
+    }
+
+        .pied a:hover {
+            color: var(--souk-or);
+        }
+
+    .pied ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .pied li {
+        margin-bottom: 0.5rem;
+    }
+
+    .pied .marque-nom {
+        color: #fff;
+    }
+
+    .pied .marque-slogan {
+        color: #b9b09f;
+    }
+
+.pied-texte {
+    max-width: 360px;
+    font-size: 0.92rem;
+    margin-top: 1rem;
+}
+
+.puce-tech {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    margin: 0 0.35rem 0.5rem 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+}
+
+.pied-bas {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+    .pied-bas .bi-heart-fill {
+        color: var(--souk-terracotta);
+    }
+
+/* ---------- 11. Mobile ---------- */
+@media (max-width: 991.98px) {
+    .actions-entete {
+        margin: 0.75rem 0 0.25rem;
+    }
+
+    .navbar .nav-link:not(.dropdown-toggle)::after {
+        right: auto;
+        width: 28px;
+    }
 }

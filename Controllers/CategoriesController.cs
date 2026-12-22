@@ -91,4 +91,33 @@ public class CategoriesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // GET /Categories/Delete/3 : page de confirmation
+    public async Task<IActionResult> Delete(int id)
+    {
+        var vm = await _service.TrouverAsync(id);
+        if (vm == null)
+        {
+            return NotFound();
+        }
+        return View(vm);
+    }
+
+    // POST /Categories/Delete/3 : suppression réelle
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var ok = await _service.SupprimerAsync(id);
+
+        if (!ok)
+        {
+            TempData["Erreur"] = "Impossible de supprimer cette catégorie : elle contient encore des produits.";
+        }
+        else
+        {
+            TempData["Message"] = "La catégorie a été supprimée.";
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
 }
