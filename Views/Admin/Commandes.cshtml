@@ -1,0 +1,30 @@
+﻿@using Boutique.Models
+@model List<Boutique.ViewModels.CommandeViewModel>
+@{
+    ViewData["Title"] = "Commandes";
+}
+
+<h2>Commandes</h2>
+<table class="table table-striped align-middle">
+    <tr><th>N°</th><th>Date</th><th>Client</th><th>Total</th><th>Statut</th></tr>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Date.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@c.Client</td>
+            <td>@c.Total.ToString("0.00") DT</td>
+            <td>
+                <form asp-action="ChangerStatut" asp-route-id="@c.Id" method="post" class="d-flex gap-2">
+                    <select name="statut" class="form-select">
+                        @foreach (var s in Enum.GetNames<StatutCommande>())
+                        {
+                            <option value="@s" selected="@(s == c.Statut)">@s</option>
+                        }
+                    </select>
+                    <button class="btn btn-primary btn-sm">OK</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

@@ -11,6 +11,8 @@ public interface ICommandeService
     // Renvoie l'Id de la commande, ou un message d'erreur
     Task<(int? CommandeId, string? Erreur)> PasserCommandeAsync(string clientId, string adresse);
     Task<List<CommandeViewModel>> MesCommandesAsync(string clientId);
+    Task<List<CommandeViewModel>> ToutesAsync();
+    Task ChangerStatutAsync(int commandeId, StatutCommande statut);
 }
 
 public class CommandeService : ICommandeService
@@ -91,4 +93,27 @@ public class CommandeService : ICommandeService
             Articles = c.Lignes.Select(l => l.Quantite + " × " + l.Produit!.Nom).ToList()
         })
         .ToListAsync();
+
+    public Task<List<CommandeViewModel>> ToutesAsync()
+    => _commandes.Query()
+        .OrderByDescending(c => c.DateCommande)
+        .Select(c => new CommandeViewModel
+        {
+            Id = c.Id,
+            Date = c.DateCommande,
+            Client = c.Client!.Prenom + " " + c.Client.Nom,
+            Statut = c.Statut.ToString(),
+            Total = c.Total
+        })
+        .ToListAsync();
+
+    public async Task ChangerStatutAsync(int commandeId, StatutCommande statut)
+    {
+        var commande = await _commandes.GetByIdAsync(commandeId);
+        if (commande == null || !Enum.IsDefined(statut)) return;
+
+        commande.Statut = statut;
+        _commandes.Update(commande);
+        await _commandes.SaveAsync();
+    }
 }
