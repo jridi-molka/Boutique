@@ -18,4 +18,5 @@ public class CommandeViewModel
     public decimal Total { get; set; }
     public string Adresse { get; set; } = string.Empty;
     public List<string> Articles { get; set; } = new();
+    public string Client { get; set; } = string.Empty;
 }
