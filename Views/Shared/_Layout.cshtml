@@ -95,10 +95,13 @@
 
                     <!-- Panier et connexion, à droite -->
                     <div class="actions-entete d-flex align-items-center gap-2">
-                        <a class="btn-icone" asp-controller="Panier" asp-action="Index" aria-label="Voir le panier">
-                            <i class="bi bi-bag"></i>
-                             <span class="pastille">@await Component.InvokeAsync("MiniPanier")</span>
-                        </a>
+                        @if (!User.IsInRole("Admin"))
+                        {
+                            <a class="btn-icone" asp-controller="Panier" asp-action="Index" aria-label="Voir le panier">
+                                <i class="bi bi-bag"></i>
+                                <span class="pastille">@await Component.InvokeAsync("MiniPanier")</span>
+                            </a>
+                        }
                         <partial name="_ConnexionPartial" />
                     </div>
 
@@ -138,7 +141,10 @@
                     <h5>La boutique</h5>
                     <ul>
                         <li><a asp-controller="Catalogue" asp-action="Index">Catalogue</a></li>
-                        <li><a asp-controller="Panier" asp-action="Index">Mon panier</a></li>
+                        @if (!User.IsInRole("Admin"))
+                            {
+                                <li><a asp-controller="Panier" asp-action="Index">Mon panier</a></li>
+                            }   
                         <li><a asp-controller="Home" asp-action="APropos">À propos</a></li>
                     </ul>
                 </div>

@@ -1162,7 +1162,26 @@ a {
     color: var(--souk-gris);
 }
 
-    .btn-voir-mdp:hover {
-        color: var(--souk-terracotta);
-        background: var(--souk-sable);
+.btn-voir-mdp:hover {
+    color: var(--souk-terracotta);
+    border-color: var(--souk-terracotta);
+    background: var(--souk-sable);
+}
+/* ---------- 25. Raccourci admin dans la vitrine ---------- */
+.bandeau-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0 0.5rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    background: var(--souk-olive);
+    color: #f3ecdf;
+    font-size: 0.88rem;
+}
+
+    .bandeau-admin i {
+        color: var(--souk-or);
+        margin-right: 0.4rem;
     }

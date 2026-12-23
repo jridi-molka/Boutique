@@ -98,12 +98,16 @@ public class CompteController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
-        // On lit le prénom AVANT de déconnecter (après, l'utilisateur est inconnu)
+        // On lit tout AVANT de déconnecter
         var utilisateur = await _userManager.GetUserAsync(User);
+        var estAdmin = User.IsInRole("Admin");
 
         await _signInManager.SignOutAsync();
 
-        TempData["Message"] = $"À bientôt, {utilisateur?.Prenom} ! Votre panier vous attendra.";
+        TempData["Message"] = estAdmin
+            ? $"À bientôt, {utilisateur?.Prenom} ! La boutique est entre de bonnes mains."
+            : $"À bientôt, {utilisateur?.Prenom} ! Votre panier vous attendra.";
+
         return RedirectToAction("Index", "Home");
     }
 
