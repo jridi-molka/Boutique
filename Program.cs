@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using System.Globalization;
+using Boutique.Mappings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +43,11 @@ builder.Services.AddScoped<IImageService, ImageService>();
 builder.Services.AddScoped<IProduitService, ProduitService>();
 builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
 builder.Services.AddScoped<IPanierService, PanierService>();
+// AutoMapper : trouve automatiquement tous les profils du projet
+builder.Services.AddAutoMapper(config =>
+{
+    // config.LicenseKey = "...";   // facultatif : clé Community gratuite
+}, typeof(CatalogueProfile));
 
 // Swagger : documentation et page de test de l'API
 builder.Services.AddEndpointsApiExplorer();
@@ -61,6 +67,7 @@ builder.Services.AddSwaggerGen(options =>
     var fichierXml = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
     options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, fichierXml));
 });
+builder.Services.AddScoped<ICatalogueApiService, CatalogueApiService>();
 
 var app = builder.Build();
 
