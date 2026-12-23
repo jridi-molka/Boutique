@@ -1,0 +1,28 @@
+﻿@model List<Boutique.ViewModels.CommandeViewModel>
+@{
+    ViewData["Title"] = "Mes commandes";
+}
+
+<h2>Mes commandes</h2>
+
+@if (!Model.Any())
+{
+    <p>Vous n'avez pas encore de commande.</p>
+}
+
+@foreach (var c in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Commande n° @c.Id – @c.Date.ToString("dd/MM/yyyy HH:mm")</h5>
+            <p>Statut : @c.Statut<br />Livraison : @c.Adresse</p>
+            <ul>
+                @foreach (var a in c.Articles)
+                {
+                    <li>@a</li>
+                }
+            </ul>
+            <strong>Total : @c.Total.ToString("0.00") DT</strong>
+        </div>
+    </div>
+}

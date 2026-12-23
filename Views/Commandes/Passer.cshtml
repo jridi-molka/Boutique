@@ -1,0 +1,19 @@
+﻿@model Boutique.ViewModels.PasserCommandeViewModel
+@{
+    ViewData["Title"] = "Passer commande";
+}
+
+<h2>Passer commande</h2>
+
+<form asp-action="Passer" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="Adresse" class="form-label"></label>
+        <input asp-for="Adresse" class="form-control" />
+        <span asp-validation-for="Adresse" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Confirmer la commande</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

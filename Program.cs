@@ -43,6 +43,7 @@ builder.Services.AddScoped<IImageService, ImageService>();
 builder.Services.AddScoped<IProduitService, ProduitService>();
 builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
 builder.Services.AddScoped<IPanierService, PanierService>();
+builder.Services.AddScoped<ICommandeService, CommandeService>();
 // AutoMapper : trouve automatiquement tous les profils du projet
 builder.Services.AddAutoMapper(config =>
 {
