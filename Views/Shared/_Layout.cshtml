@@ -92,6 +92,14 @@
                             </li>
                         }
                     </ul>
+                    <!-- Recherche instantanée (utilise l'API /api/produits) -->
+                    <form class="recherche-entete" asp-controller="Catalogue" asp-action="Index" method="get"
+                          role="search" data-recherche-instantanee>
+                        <i class="bi bi-search"></i>
+                        <input type="search" name="Recherche" placeholder="Rechercher un produit…"
+                               autocomplete="off" aria-label="Rechercher un produit" />
+                        <div class="resultats-recherche" hidden></div>
+                    </form>
 
                     <!-- Panier et connexion, à droite -->
                     <div class="actions-entete d-flex align-items-center gap-2">
