@@ -1,11 +1,12 @@
 using Boutique.Data;
 using Boutique.Models;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Boutique.Repositories;
 using Boutique.Services;
-using System.Globalization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,10 +40,40 @@ builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<ICategorieService, CategorieService>();
 builder.Services.AddScoped<IImageService, ImageService>();
 builder.Services.AddScoped<IProduitService, ProduitService>();
-
 builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
 builder.Services.AddScoped<IPanierService, PanierService>();
+
+// Swagger : documentation et page de test de l'API
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Le Petit Souk – API",
+        Version = "v1",
+        Description = "Catalogue de la boutique, consultable en JSON."
+    });
+
+    // On ne documente que les routes qui commencent par /api
+    options.DocInclusionPredicate((nomDoc, route) =>
+        route.RelativePath?.StartsWith("api/") == true);
+    // Affiche les commentaires /// du code dans Swagger
+    var fichierXml = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, fichierXml));
+});
+
 var app = builder.Build();
+
+// La page Swagger, seulement pendant le développement
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Le Petit Souk – API v1");
+        options.DocumentTitle = "Le Petit Souk – API";
+    });
+}
 
 // Culture : français, mais avec le point comme séparateur décimal (25.50)
 var culture = new CultureInfo("fr-FR");
