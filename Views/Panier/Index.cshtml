@@ -38,6 +38,7 @@ else
     </table>
 
     <h4>Total : @Model.Total.ToString("0.00") DT</h4>
+    <a asp-controller="Commandes" asp-action="Passer" class="btn btn-primary mb-3">Passer commande</a>
 
     <form asp-action="Vider" method="post">
         <button class="btn btn-outline-danger">Vider le panier</button>

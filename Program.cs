@@ -42,6 +42,7 @@ builder.Services.AddScoped<IProduitService, ProduitService>();
 
 builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
 builder.Services.AddScoped<IPanierService, PanierService>();
+builder.Services.AddScoped<ICommandeService, CommandeService>();
 var app = builder.Build();
 
 // Culture : français, mais avec le point comme séparateur décimal (25.50)
