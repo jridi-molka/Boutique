@@ -1,0 +1,45 @@
+﻿@model Boutique.ViewModels.PanierViewModel
+@{
+    ViewData["Title"] = "Mon panier";
+}
+
+<h2>Mon panier</h2>
+
+@if (!Model.Lignes.Any())
+{
+    <p>Votre panier est vide.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+        @foreach (var l in Model.Lignes)
+        {
+            <tr>
+                <td>@l.Nom</td>
+                <td>@l.Prix.ToString("0.00") DT</td>
+                <td>
+                    <form asp-action="Modifier" method="post" class="d-flex gap-2">
+                        <input type="hidden" name="produitId" value="@l.ProduitId" />
+                        <input type="number" name="quantite" value="@l.Quantite" min="1" max="@l.Stock"
+                               class="form-control" style="width: 90px" />
+                        <button class="btn btn-outline-secondary btn-sm">OK</button>
+                    </form>
+                </td>
+                <td>@l.SousTotal.ToString("0.00") DT</td>
+                <td>
+                    <form asp-action="Retirer" method="post">
+                        <input type="hidden" name="produitId" value="@l.ProduitId" />
+                        <button class="btn btn-outline-danger btn-sm">Retirer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <h4>Total : @Model.Total.ToString("0.00") DT</h4>
+
+    <form asp-action="Vider" method="post">
+        <button class="btn btn-outline-danger">Vider le panier</button>
+    </form>
+}
