@@ -8,6 +8,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using System.Globalization;
 using Boutique.Mappings;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,6 +55,22 @@ builder.Services.AddAutoMapper(config =>
     // config.LicenseKey = "...";   // facultatif : clé Community gratuite
 }, typeof(CatalogueProfile));
 
+
+// JWT : authentification de l'API (le site garde les cookies)
+var cleJwt = builder.Configuration["Jwt:Key"]
+    ?? throw new InvalidOperationException("Clé Jwt:Key manquante (dotnet user-secrets).");
+
+builder.Services.AddAuthentication().AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidIssuer = "Boutique",
+        ValidAudience = "Boutique",
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(cleJwt))
+    };
+});
+
+
 // Swagger : documentation et page de test de l'API
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -67,9 +88,21 @@ builder.Services.AddSwaggerGen(options =>
     // Affiche les commentaires /// du code dans Swagger
     var fichierXml = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
     options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, fichierXml));
+    // Bouton "Authorize"
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Collez le token obtenu avec /api/auth/login"
+    });
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+    });
 });
 builder.Services.AddScoped<ICatalogueApiService, CatalogueApiService>();
-
+builder.Services.AddScoped<ICommandeApiService, CommandeApiService>();
 var app = builder.Build();
 
 // La page Swagger, seulement pendant le développement
