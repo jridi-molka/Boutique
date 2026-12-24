@@ -29,4 +29,7 @@ public class AdminController : Controller
         await _commandes.ChangerStatutAsync(id, statut);
         return RedirectToAction(nameof(Commandes));
     }
+    public async Task<IActionResult> StatistiquesClients(
+    [FromServices] IStatistiquesClientsService stats)
+    => View(await stats.CalculerAsync());
 }

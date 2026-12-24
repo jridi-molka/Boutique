@@ -103,6 +103,7 @@ builder.Services.AddSwaggerGen(options =>
 });
 builder.Services.AddScoped<ICatalogueApiService, CatalogueApiService>();
 builder.Services.AddScoped<ICommandeApiService, CommandeApiService>();
+builder.Services.AddScoped<IStatistiquesClientsService, StatistiquesClientsService>();
 var app = builder.Build();
 
 // La page Swagger, seulement pendant le développement
