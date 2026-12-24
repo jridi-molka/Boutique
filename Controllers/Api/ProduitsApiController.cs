@@ -2,6 +2,8 @@
 using Boutique.Services;
 using Boutique.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Boutique.Controllers.Api;
 
@@ -64,6 +66,7 @@ public class ProduitsApiController : ControllerBase
     /// </summary>
     /// <response code="201">Le produit a été créé. Son adresse est dans l'en-tête Location.</response>
     /// <response code="400">Les données envoyées sont invalides.</response>
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
     [HttpPost]
     [ProducesResponseType(typeof(ProduitDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -87,10 +90,15 @@ public class ProduitsApiController : ControllerBase
     /// <response code="204">Le produit a été modifié.</response>
     /// <response code="400">Les données envoyées sont invalides.</response>
     /// <response code="404">Aucun produit avec cet identifiant.</response>
+    /// <response code="401">Jeton absent ou invalide : connectez-vous avec POST /api/auth/login.</response>
+    /// <response code="403">Le jeton est valide, mais il n'appartient pas à un administrateur.</response>
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> Modifier(int id, [FromBody] ProduitEcritureDto dto)
     {
         if (!await _service.CategorieExisteAsync(dto.CategorieId))
