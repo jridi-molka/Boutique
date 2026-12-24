@@ -17,11 +17,21 @@ public class ProduitService : IProduitService
         _images = images;
     }
 
+    // Les produits qu'une personne a le droit de voir dans l'administration
+    private IQueryable<Produit> Visibles(string? vendeurId)
+    {
+        var requete = _repo.Query();
+
+        if (vendeurId != null)
+            requete = requete.Where(p => p.VendeurId == vendeurId);
+
+        return requete;
+    }
     // ---------- LIRE ----------
 
-    public async Task<List<ProduitAdminViewModel>> ListerAdminAsync()
+    public async Task<List<ProduitAdminViewModel>> ListerAdminAsync(string? vendeurId)
     {
-        return await _repo.Query()
+        return await Visibles(vendeurId)
             .OrderByDescending(p => p.DateAjout)
             .Select(p => new ProduitAdminViewModel
             {
@@ -31,14 +41,15 @@ public class ProduitService : IProduitService
                 Stock = p.Stock,
                 ImageUrl = p.ImageUrl,
                 CategorieNom = p.Categorie!.Nom,
-                NbCommandes = p.LignesCommande.Count
+                NbCommandes = p.LignesCommande.Count,
+                VendeurNom = p.Vendeur != null ? p.Vendeur.Prenom + " " + p.Vendeur.Nom : "Le Petit Souk"
             })
             .ToListAsync();
     }
 
-    public async Task<ProduitAdminViewModel?> TrouverAdminAsync(int id)
+    public async Task<ProduitAdminViewModel?> TrouverAdminAsync(int id, string? vendeurId)
     {
-        return await _repo.Query()
+        return await Visibles(vendeurId)
             .Where(p => p.Id == id)
             .Select(p => new ProduitAdminViewModel
             {
@@ -48,14 +59,15 @@ public class ProduitService : IProduitService
                 Stock = p.Stock,
                 ImageUrl = p.ImageUrl,
                 CategorieNom = p.Categorie!.Nom,
-                NbCommandes = p.LignesCommande.Count
+                NbCommandes = p.LignesCommande.Count,
+                VendeurNom = p.Vendeur != null ? p.Vendeur.Prenom + " " + p.Vendeur.Nom : "Le Petit Souk"
             })
             .FirstOrDefaultAsync();
     }
 
-    public async Task<ProduitFormViewModel?> TrouverPourFormulaireAsync(int id)
+    public async Task<ProduitFormViewModel?> TrouverPourFormulaireAsync(int id, string? vendeurId)
     {
-        return await _repo.Query()
+        return await Visibles(vendeurId)
             .Where(p => p.Id == id)
             .Select(p => new ProduitFormViewModel
             {
@@ -72,7 +84,7 @@ public class ProduitService : IProduitService
 
     // ---------- ÉCRIRE ----------
 
-    public async Task CreerAsync(ProduitFormViewModel vm)
+    public async Task CreerAsync(ProduitFormViewModel vm, string? vendeurId)
     {
         string? imageUrl = null;
         if (vm.Image != null)
@@ -88,20 +100,20 @@ public class ProduitService : IProduitService
             Stock = vm.Stock,
             CategorieId = vm.CategorieId,
             ImageUrl = imageUrl,
-            DateAjout = DateTime.Now
+            DateAjout = DateTime.Now,
+            VendeurId = vendeurId   // un vendeur crée toujours un produit à SON nom
         };
 
         await _repo.AddAsync(produit);
         await _repo.SaveAsync();
     }
 
-    public async Task<bool> ModifierAsync(ProduitFormViewModel vm)
+    public async Task<bool> ModifierAsync(ProduitFormViewModel vm, string? vendeurId)
     {
-        var produit = await _repo.GetByIdAsync(vm.Id);
+        var produit = await Visibles(vendeurId).FirstOrDefaultAsync(p => p.Id == vm.Id);
         if (produit == null)
             return false;
 
-        // Nouvelle photo ? On l'enregistre, puis on supprime l'ancienne
         if (vm.Image != null)
         {
             var ancienneImage = produit.ImageUrl;
@@ -114,22 +126,22 @@ public class ProduitService : IProduitService
         produit.Prix = vm.Prix;
         produit.Stock = vm.Stock;
         produit.CategorieId = vm.CategorieId;
+        // VendeurId n'est PAS modifiable : un vendeur ne peut pas « donner » son produit
 
         _repo.Update(produit);
         await _repo.SaveAsync();
         return true;
     }
 
-    public async Task<bool> SupprimerAsync(int id)
+    public async Task<bool> SupprimerAsync(int id, string? vendeurId)
     {
-        // RÈGLE : un produit déjà commandé ne peut pas être supprimé
+        var produit = await Visibles(vendeurId).FirstOrDefaultAsync(p => p.Id == id);
+        if (produit == null)
+            return false;
+
         var dejaCommande = await _repo.Query()
             .AnyAsync(p => p.Id == id && p.LignesCommande.Any());
         if (dejaCommande)
-            return false;
-
-        var produit = await _repo.GetByIdAsync(id);
-        if (produit == null)
             return false;
 
         var image = produit.ImageUrl;
@@ -137,10 +149,10 @@ public class ProduitService : IProduitService
         _repo.Delete(produit);
         await _repo.SaveAsync();
 
-        // La photo n'est supprimée qu'APRÈS la réussite en base
         _images.Supprimer(image);
         return true;
     }
+
     // Recette : comment transformer un Produit en carte (traduisible en SQL)
     private static Expression<Func<Produit, ProduitCarteViewModel>> VersCarte()
     {
@@ -157,8 +169,6 @@ public class ProduitService : IProduitService
             EstNouveau = p.DateAjout >= limiteNouveau
         };
     }
-
-
     // ---------- CATALOGUE PUBLIC ----------
     public async Task<CatalogueViewModel> CatalogueAsync(CatalogueFiltre filtre)
     {
@@ -199,7 +209,9 @@ public class ProduitService : IProduitService
                 ImageUrl = p.ImageUrl,
                 CategorieId = p.CategorieId,
                 CategorieNom = p.Categorie!.Nom,
-                DateAjout = p.DateAjout
+                DateAjout = p.DateAjout,
+                VendeurId = p.VendeurId,
+                VendeurNom = p.Vendeur != null ? p.Vendeur.Prenom + " " + p.Vendeur.Nom : "Le Petit Souk"
             })
             .FirstOrDefaultAsync();
 

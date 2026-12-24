@@ -26,6 +26,11 @@ public class ProduitConfiguration : IEntityTypeConfiguration<Produit>
                .WithMany(c => c.Produits)
                .HasForeignKey(p => p.CategorieId)
                .OnDelete(DeleteBehavior.Restrict);
+        // Relation 1-N : un vendeur a plusieurs produits (facultatif)
+        builder.HasOne(p => p.Vendeur)
+               .WithMany(u => u.ProduitsVendus)
+               .HasForeignKey(p => p.VendeurId)
+               .OnDelete(DeleteBehavior.Restrict);
 
         var dateSeed = new DateTime(2026, 12, 1);
 

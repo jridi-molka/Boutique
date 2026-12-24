@@ -16,4 +16,7 @@ public class ApplicationUser : IdentityUser
     public Panier? Panier { get; set; }
 
     public ICollection<Commande> Commandes { get; set; } = new List<Commande>();
+
+    // Les produits mis en vente par cet utilisateur (s'il est vendeur)
+    public ICollection<Produit> ProduitsVendus { get; set; } = new List<Produit>();
 }

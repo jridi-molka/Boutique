@@ -44,6 +44,8 @@ public static class DbInitializer
         }
         // 3. Une cliente de démonstration avec des commandes sur 6 mois
         await CreerCommandesDemoAsync(services, userManager);
+        // 4. Un vendeur de démonstration, avec quelques produits
+        await CreerVendeurDemoAsync(services, userManager);
     }
     private static async Task CreerCommandesDemoAsync(IServiceProvider services,
                                                    UserManager<ApplicationUser> userManager)
@@ -129,5 +131,40 @@ public static class DbInitializer
 
         await context.SaveChangesAsync();
     }
+    private static async Task CreerVendeurDemoAsync(IServiceProvider services,
+                                                 UserManager<ApplicationUser> userManager)
+    {
+        const string emailVendeur = "vendeur@boutique.tn";
 
+        if (await userManager.FindByEmailAsync(emailVendeur) != null)
+            return;
+
+        var vendeur = new ApplicationUser
+        {
+            UserName = emailVendeur,
+            Email = emailVendeur,
+            Nom = "Artisan",
+            Prenom = "Karim",
+            EmailConfirmed = true
+        };
+
+        var resultat = await userManager.CreateAsync(vendeur, "Vendeur123");
+        if (!resultat.Succeeded)
+            return;
+
+        await userManager.AddToRoleAsync(vendeur, "Vendeur");
+
+        // On lui confie les produits de la catégorie « Maison »
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        var produitsMaison = await context.Produits
+            .Where(p => p.Categorie!.Nom == "Maison" && p.VendeurId == null)
+            .ToListAsync();
+
+        foreach (var produit in produitsMaison)
+        {
+            produit.VendeurId = vendeur.Id;
+        }
+
+        await context.SaveChangesAsync();
+    }
 }

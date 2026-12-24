@@ -1,7 +1,8 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @using Boutique.Models
 @inject SignInManager<ApplicationUser> SignInManager
-    
+@inject UserManager<ApplicationUser> UserManager
+
 @model ProduitDetailViewModel
 
 @{
@@ -34,7 +35,14 @@
         <a asp-action="Index" asp-route-CategorieId="@Model.CategorieId" class="puce-categorie">
             <i class="bi bi-tag"></i>@Model.CategorieNom
         </a>
-        @if (User.IsInRole("Admin"))
+        <span class="vendu-par">
+            <i class="bi bi-person-badge"></i>Vendu par <strong>@Model.VendeurNom</strong>
+        </span>
+        @{
+            var peutModifier = User.IsInRole("Admin")
+                            || (User.IsInRole("Vendeur") && Model.VendeurId == UserManager.GetUserId(User));
+        }
+        @if (peutModifier)
         {
             <div class="bandeau-admin">
                 <span><i class="bi bi-eye"></i>Vous voyez ce produit comme un client</span>
@@ -67,7 +75,7 @@
         }
 
         <!-- Ajouter au panier -->
-        @if (!User.IsInRole("Admin") && Model.Stock > 0)
+        @if (Model.Stock > 0 && (!SignInManager.IsSignedIn(User) || User.IsInRole("Client")))
         {
             if (!SignInManager.IsSignedIn(User))
             {

@@ -22,6 +22,10 @@ public class Produit
     // Propriété de navigation : l'objet Categorie complet
     public Categorie? Categorie { get; set; }
 
+    // Le vendeur du produit (null = produit de la boutique elle-même)
+    public string? VendeurId { get; set; }
+    public ApplicationUser? Vendeur { get; set; }
+
     public ICollection<LignePanier> LignesPanier { get; set; } = new List<LignePanier>();
 
     public ICollection<LigneCommande> LignesCommande { get; set; } = new List<LigneCommande>();

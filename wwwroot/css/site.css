@@ -1600,3 +1600,24 @@ a {
         grid-template-columns: 1fr;
     }
 }
+/* ---------- 29. Rôle Vendeur ---------- */
+.avatar-vendeur {
+    background: var(--souk-or);
+    color: var(--souk-encre);
+}
+
+.badge-role.role-vendeur {
+    background: var(--souk-or);
+    color: var(--souk-encre);
+}
+
+.vendu-par {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--souk-gris);
+}
+.vendu-par i {
+    color: var(--souk-olive-clair);
+    margin-right: 0.35rem;
+}

@@ -290,9 +290,14 @@ namespace Boutique.Migrations
                     b.Property<int>("Stock")
                         .HasColumnType("int");
 
+                    b.Property<string>("VendeurId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategorieId");
+
+                    b.HasIndex("VendeurId");
 
                     b.ToTable("Produits");
 
@@ -580,7 +585,14 @@ namespace Boutique.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Boutique.Models.ApplicationUser", "Vendeur")
+                        .WithMany("ProduitsVendus")
+                        .HasForeignKey("VendeurId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Categorie");
+
+                    b.Navigation("Vendeur");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -639,6 +651,8 @@ namespace Boutique.Migrations
                     b.Navigation("Commandes");
 
                     b.Navigation("Panier");
+
+                    b.Navigation("ProduitsVendus");
                 });
 
             modelBuilder.Entity("Boutique.Models.Categorie", b =>

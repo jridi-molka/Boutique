@@ -1,24 +1,33 @@
-﻿using Boutique.Services;
+﻿using Boutique.Models;
+using Boutique.Services;
 using Boutique.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Boutique.Controllers;
 
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin,Vendeur")]
 public class ProduitsController : Controller
 {
     private readonly IProduitService _produits;
     private readonly ICategorieService _categories;
     private readonly IImageService _images;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public ProduitsController(IProduitService produits, ICategorieService categories, IImageService images)
+    public ProduitsController(IProduitService produits, ICategorieService categories,
+                              IImageService images, UserManager<ApplicationUser> userManager)
     {
         _produits = produits;
         _categories = categories;
         _images = images;
+        _userManager = userManager;
     }
+
+    // null pour l'admin (il voit tout), l'Id de l'utilisateur pour un vendeur
+    private string? VendeurFiltre =>
+        User.IsInRole("Admin") ? null : _userManager.GetUserId(User);
 
     // Prépare la liste déroulante des catégories pour le formulaire
     private async Task ChargerCategoriesAsync(int categorieChoisie = 0)
@@ -45,7 +54,7 @@ public class ProduitsController : Controller
     // GET /Produits
     public async Task<IActionResult> Index()
     {
-        var produits = await _produits.ListerAdminAsync();
+        var produits = await _produits.ListerAdminAsync(VendeurFiltre);
         return View(produits);
     }
 
@@ -71,7 +80,7 @@ public class ProduitsController : Controller
             return View(vm);
         }
 
-        await _produits.CreerAsync(vm);
+        await _produits.CreerAsync(vm, VendeurFiltre);
         TempData["Message"] = $"Le produit « {vm.Nom} » a été ajouté.";
         return RedirectToAction(nameof(Index));
     }
@@ -81,7 +90,7 @@ public class ProduitsController : Controller
     // GET /Produits/Edit/5
     public async Task<IActionResult> Edit(int id)
     {
-        var vm = await _produits.TrouverPourFormulaireAsync(id);
+        var vm = await _produits.TrouverPourFormulaireAsync(id, VendeurFiltre);
         if (vm == null)
         {
             return NotFound();
@@ -109,7 +118,7 @@ public class ProduitsController : Controller
             return View(vm);
         }
 
-        var ok = await _produits.ModifierAsync(vm);
+        var ok = await _produits.ModifierAsync(vm, VendeurFiltre);
         if (!ok)
         {
             return NotFound();
@@ -124,7 +133,7 @@ public class ProduitsController : Controller
     // GET /Produits/Delete/5
     public async Task<IActionResult> Delete(int id)
     {
-        var vm = await _produits.TrouverAdminAsync(id);
+        var vm = await _produits.TrouverAdminAsync(id, VendeurFiltre);
         if (vm == null)
         {
             return NotFound();
@@ -137,7 +146,7 @@ public class ProduitsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var ok = await _produits.SupprimerAsync(id);
+        var ok = await _produits.SupprimerAsync(id, VendeurFiltre);
 
         if (!ok)
         {

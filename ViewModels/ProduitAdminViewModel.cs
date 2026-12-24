@@ -22,4 +22,7 @@ public class ProduitAdminViewModel
 
     [Display(Name = "Fois commandé")]
     public int NbCommandes { get; set; }
+
+    [Display(Name = "Vendu par")]
+    public string VendeurNom { get; set; } = string.Empty;
 }
