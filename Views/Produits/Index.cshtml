@@ -1,13 +1,16 @@
 ﻿@model IEnumerable<ProduitAdminViewModel>
 
 @{
-    ViewData["Title"] = "Produits";
+    ViewData["Title"] = User.IsInRole("Admin") ? "Produits" : "Mes produits";
+    var estAdmin = User.IsInRole("Admin");
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h1 class="mb-0">@(User.IsInRole("Admin") ? "Produits" : "Mes produits")</h1>
-        <p class="text-muted mb-0">@Model.Count() produit(s) dans la boutique</p>
+        <h1 class="mb-0">@(estAdmin ? "Produits" : "Mes produits")</h1>
+        <p class="text-muted mb-0">
+            @Model.Count() produit(s) @(estAdmin ? "dans la boutique" : "en vente")
+        </p>
     </div>
     <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Nouveau produit</a>
 </div>
@@ -19,11 +22,12 @@
 else
 {
     <table class="table align-middle">
+        <!-- Colonnes : 1. Photo · 2. Produit · 3. Vendu par (admin) · 4. Prix · 5. Stock · 6. Commandes · 7. Actions -->
         <thead>
             <tr>
                 <th style="width: 80px">Photo</th>
                 <th>@Html.DisplayNameFor(p => p.Nom)</th>
-                @if (User.IsInRole("Admin"))
+                @if (estAdmin)
                 {
                     <th>@Html.DisplayNameFor(p => p.VendeurNom)</th>
                 }
@@ -37,18 +41,27 @@ else
             @foreach (var p in Model)
             {
                 <tr>
+                    <!-- 1. Photo -->
                     <td>
                         <img src="@(p.ImageUrl ?? "/images/produit-defaut.svg")" alt="@p.Nom" class="miniature" />
                     </td>
-                    @if (User.IsInRole("Admin"))
-                    {
-                        <td><small>@p.VendeurNom</small></td>
-                    }
+
+                    <!-- 2. Produit -->
                     <td>
                         <div class="fw-bold">@p.Nom</div>
                         <small class="text-muted"><i class="bi bi-tag me-1"></i>@p.CategorieNom</small>
                     </td>
+
+                    <!-- 3. Vendu par (admin seulement) -->
+                    @if (estAdmin)
+                    {
+                        <td><small>@p.VendeurNom</small></td>
+                    }
+
+                    <!-- 4. Prix -->
                     <td class="fw-bold">@p.Prix.ToString("N2") DT</td>
+
+                    <!-- 5. Stock -->
                     <td>
                         @if (p.Stock == 0)
                         {
@@ -63,7 +76,11 @@ else
                             <span class="badge rounded-pill text-bg-success">@p.Stock en stock</span>
                         }
                     </td>
+
+                    <!-- 6. Commandes -->
                     <td>@p.NbCommandes</td>
+
+                    <!-- 7. Actions -->
                     <td class="text-end">
                         <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">
                             <i class="bi bi-pencil"></i> Modifier
@@ -73,7 +90,7 @@ else
                         </a>
                     </td>
                 </tr>
-            }       
+            }
         </tbody>
     </table>
 }
