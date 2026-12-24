@@ -33,29 +33,14 @@
                 </div>
             </div>
 
-            <!-- Liens -->
-            @if (!User.IsInRole("Admin"))
-                {
-                    <a class="dropdown-item" asp-controller="Panier" asp-action="Index">
-                        <i class="bi bi-bag"></i>Mon panier
-                    </a>
-                    <a class="dropdown-item" asp-controller="Commandes" asp-action="MesCommandes">
-                        <i class="bi bi-receipt"></i>Mes commandes
-                    </a>
-                }
-
-            @if (estAdmin)
+            <!-- Seulement pour le client : ses commandes -->
+            @if (!estAdmin)
             {
+                <a class="dropdown-item" asp-controller="Commandes" asp-action="MesCommandes">
+                    <i class="bi bi-receipt"></i>Mes commandes
+                </a>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" asp-controller="Categories" asp-action="Index">
-                    <i class="bi bi-tags"></i>Gérer les catégories
-                </a>
-                <a class="dropdown-item" asp-controller="Produits" asp-action="Index">
-                    <i class="bi bi-box-seam"></i>Gérer les produits
-                </a>
             }
-
-            <div class="dropdown-divider"></div>
 
             <!-- Déconnexion -->
             <form asp-controller="Compte" asp-action="Logout" method="post">
