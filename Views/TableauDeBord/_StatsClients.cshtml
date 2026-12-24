@@ -1,0 +1,46 @@
+﻿@model StatistiquesClientsViewModel
+
+<h2 class="mt-5 mb-3">Clients et commandes</h2>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="carte-dashboard tuile-stat h-100">
+            <h3 class="titre-carte">Panier moyen</h3>
+            <p class="fs-3 fw-bold mb-0">@Model.PanierMoyen.ToString("0.00") DT</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="carte-dashboard h-100">
+            <h3 class="titre-carte">Commandes par statut</h3>
+            <ul class="mb-0">
+                @foreach (var s in Model.CommandesParStatut)
+                {
+                    <li>@s.Statut : @s.Nombre</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="carte-dashboard h-100">
+            <h3 class="titre-carte">Stock faible (moins de 5)</h3>
+            <ul class="mb-0">
+                @foreach (var p in Model.ProduitsEnRupture)
+                {
+                    <li>@p.Nom : @p.Stock</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="carte-dashboard">
+            <h3 class="titre-carte">Meilleurs clients</h3>
+            <table class="table mb-0">
+                <tr><th>Client</th><th>Commandes</th><th>Total dépensé</th></tr>
+                @foreach (var c in Model.MeilleursClients)
+                {
+                    <tr><td>@c.Nom</td><td>@c.NombreCommandes</td><td>@c.TotalDepense.ToString("0.00") DT</td></tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>
