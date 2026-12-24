@@ -1,0 +1,170 @@
+﻿@model StatsVentesViewModel
+
+@{
+    // --- Échelle du graphique : un maximum « rond » et 4 graduations ---
+    var maximum = Model.VentesParMois.Count > 0 ? Model.VentesParMois.Max(m => m.Montant) : 0;
+    if (maximum <= 0) maximum = 1;
+
+    var pasBrut = (double)maximum / 4;
+    var magnitude = Math.Pow(10, Math.Floor(Math.Log10(pasBrut)));
+    var normalise = pasBrut / magnitude;
+    var pasRond = normalise <= 1 ? 1 : normalise <= 2 ? 2 : normalise <= 2.5 ? 2.5 : normalise <= 5 ? 5 : 10;
+    var pas = (decimal)(pasRond * magnitude);
+    var haut = Math.Ceiling(maximum / pas) * pas;
+
+    var graduations = new List<decimal>();
+    for (var g = 0m; g <= haut; g += pas) graduations.Add(g);
+
+    string Hauteur(decimal montant) => (montant / haut * 100).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    string Montant(decimal m) => m.ToString("N2") + " DT";
+
+    var maxTop = Model.TopProduits.Count > 0 ? Model.TopProduits.Max(t => t.QuantiteVendue) : 1;
+}
+
+<!-- ===== Les chiffres clés ===== -->
+<section class="grille-tuiles">
+    <article class="tuile-stat">
+        <span class="tuile-label"><i class="bi bi-cash-stack"></i>Chiffre d'affaires total</span>
+        <span class="tuile-valeur">@Montant(Model.ChiffreAffairesTotal)</span>
+        <span class="tuile-note">Hors commandes annulées</span>
+    </article>
+
+    <article class="tuile-stat">
+        <span class="tuile-label"><i class="bi bi-calendar-check"></i>Ce mois-ci</span>
+        <span class="tuile-valeur">@Montant(Model.ChiffreAffairesMoisCourant)</span>
+        @if (Model.EvolutionPourcent is decimal evolution)
+        {
+            var hausse = evolution >= 0;
+            <span class="tuile-delta @(hausse ? "hausse" : "baisse")">
+                <i class="bi @(hausse ? "bi-arrow-up-right" : "bi-arrow-down-right")"></i>
+                @(hausse ? "+" : "")@evolution.ToString("0.#") % vs le mois dernier
+            </span>
+        }
+        else
+        {
+            <span class="tuile-note">Pas de ventes le mois dernier pour comparer</span>
+        }
+    </article>
+
+    <article class="tuile-stat">
+        <span class="tuile-label"><i class="bi bi-receipt"></i>Commandes</span>
+        <span class="tuile-valeur">@Model.NombreCommandes</span>
+        <span class="tuile-note">Depuis l'ouverture</span>
+    </article>
+
+    <article class="tuile-stat">
+        <span class="tuile-label"><i class="bi bi-box-seam"></i>Articles vendus</span>
+        <span class="tuile-valeur">@Model.ArticlesVendus</span>
+        <span class="tuile-note">Toutes catégories</span>
+    </article>
+</section>
+
+<div class="row g-4 mt-1">
+
+    <!-- ===== Le chiffre d'affaires par mois ===== -->
+    <section class="col-lg-7">
+        <div class="carte-dashboard h-100">
+            <h2 class="titre-carte">Chiffre d'affaires par mois</h2>
+            <p class="sous-titre-carte">Les @Model.VentesParMois.Count derniers mois, en DT</p>
+
+            <div class="graphique" role="img"
+                 aria-label="Graphique en colonnes du chiffre d'affaires par mois. Le détail est dans le tableau sous le graphique.">
+
+                <!-- Graduations de l'axe vertical + lignes de la grille -->
+                <div class="graphique-axe">
+                    @foreach (var g in graduations)
+                    {
+                        <div class="graduation" style="bottom: @Hauteur(g)%">
+                            <span>@g.ToString("N0")</span>
+                        </div>
+                    }
+                </div>
+
+                <!-- Les colonnes -->
+                <div class="graphique-colonnes">
+                    @for (var i = 0; i < Model.VentesParMois.Count; i++)
+                    {
+                        var mois = Model.VentesParMois[i];
+                        var estDernier = i == Model.VentesParMois.Count - 1;
+
+                        <div class="colonne-zone" tabindex="0">
+                            <div class="colonne-piste">
+                                <div class="colonne" style="height: @Hauteur(mois.Montant)%">
+                                    @if (estDernier)
+                                    {
+                                        <span class="colonne-valeur">@mois.Montant.ToString("N0")</span>
+                                    }
+                                </div>
+                            </div>
+                            <span class="colonne-mois">@mois.Libelle</span>
+
+                            <!-- La bulle au survol -->
+                            <div class="bulle" role="tooltip">
+                                <strong>@mois.Libelle</strong>
+                                <span>@Montant(mois.Montant)</span>
+                                <span class="text-muted">@mois.NombreCommandes commande@(mois.NombreCommandes > 1 ? "s" : "")</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Le même contenu en tableau (accessibilité) -->
+            <details class="mt-3">
+                <summary>Voir les chiffres en tableau</summary>
+                <table class="table table-sm mt-2 mb-0">
+                    <thead>
+                        <tr><th>Mois</th><th class="text-end">Chiffre d'affaires</th><th class="text-end">Commandes</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var mois in Model.VentesParMois)
+                        {
+                            <tr>
+                                <td>@mois.Libelle</td>
+                                <td class="text-end">@Montant(mois.Montant)</td>
+                                <td class="text-end">@mois.NombreCommandes</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </details>
+        </div>
+    </section>
+
+    <!-- ===== Le Top 5 ===== -->
+    <section class="col-lg-5">
+        <div class="carte-dashboard h-100">
+            <h2 class="titre-carte">Top 5 des produits</h2>
+            <p class="sous-titre-carte">Par nombre d'exemplaires vendus</p>
+
+            @if (!Model.TopProduits.Any())
+            {
+                <p class="text-muted mt-3">Aucune vente pour le moment.</p>
+            }
+            else
+            {
+                <ol class="liste-top">
+                    @for (var i = 0; i < Model.TopProduits.Count; i++)
+                    {
+                        var p = Model.TopProduits[i];
+                        var largeur = (p.QuantiteVendue * 100.0 / maxTop).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+
+                        <li class="ligne-top">
+                            <span class="rang @(i == 0 ? "rang-premier" : "")">@(i + 1)</span>
+                            <img src="@(p.ImageUrl ?? "/images/produit-defaut.svg")" alt="" class="top-image" />
+                            <div class="top-infos">
+                                <a asp-controller="Catalogue" asp-action="Details" asp-route-id="@p.ProduitId" class="top-nom">@p.Nom</a>
+                                <div class="top-barre-piste">
+                                    <div class="top-barre" style="width: @largeur%"></div>
+                                    <span class="top-quantite">@p.QuantiteVendue</span>
+                                </div>
+                                <span class="top-chiffre">@Montant(p.ChiffreAffaires)</span>
+                            </div>
+                        </li>
+                    }
+                </ol>
+            }
+        </div>
+    </section>
+
+</div>  
