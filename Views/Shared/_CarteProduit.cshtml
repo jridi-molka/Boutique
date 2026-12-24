@@ -36,7 +36,7 @@
         <div class="carte-pied">
             <span class="carte-prix">@Model.Prix.ToString("N2") <small>DT</small></span>
 
-            @if (User.IsInRole("Admin"))
+            @if (SignInManager.IsSignedIn(User) && !User.IsInRole("Client"))
             {
                 <!-- L'admin ne voit pas de bouton d'achat -->
             }

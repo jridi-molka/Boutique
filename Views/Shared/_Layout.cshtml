@@ -95,6 +95,14 @@
                                 </ul>
                             </li>
                         }
+                        else if (User.IsInRole("Vendeur"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @Actif("Produits")" asp-controller="Produits" asp-action="Index">
+                                    <i class="bi bi-shop me-1"></i>Espace vendeur
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <!-- Recherche instantanée (utilise l'API /api/produits) -->
                     <form class="recherche-entete" asp-controller="Catalogue" asp-action="Index" method="get"
@@ -107,7 +115,7 @@
 
                     <!-- Panier et connexion, à droite -->
                     <div class="actions-entete d-flex align-items-center gap-2">
-                        @if (!User.IsInRole("Admin"))
+                        @if (!(User.Identity?.IsAuthenticated ?? false) || User.IsInRole("Client"))
                         {
                             <a class="btn-icone" asp-controller="Panier" asp-action="Index" aria-label="Voir le panier">
                                 <i class="bi bi-bag"></i>
@@ -153,7 +161,7 @@
                     <h5>La boutique</h5>
                     <ul>
                         <li><a asp-controller="Catalogue" asp-action="Index">Catalogue</a></li>
-                        @if (!User.IsInRole("Admin"))
+                        @if (!(User.Identity?.IsAuthenticated ?? false) || User.IsInRole("Client"))
                             {
                                 <li><a asp-controller="Panier" asp-action="Index">Mon panier</a></li>
                             }   

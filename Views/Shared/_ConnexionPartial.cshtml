@@ -10,6 +10,10 @@
     var nomComplet = $"{utilisateur?.Prenom} {utilisateur?.Nom}".Trim();
     var initiales = $"{utilisateur?.Prenom?.FirstOrDefault()}{utilisateur?.Nom?.FirstOrDefault()}".ToUpper();
     var estAdmin = User.IsInRole("Admin");
+    var estVendeur = User.IsInRole("Vendeur");
+    var libelleRole = estAdmin ? "Administratrice" : estVendeur ? "Vendeur" : "Cliente";
+    var classeAvatar = estAdmin ? "avatar-admin" : estVendeur ? "avatar-vendeur" : "";
+    var classeBadge = estAdmin ? "role-admin" : estVendeur ? "role-vendeur" : "";
 
     <div class="dropdown">
         <button class="bouton-profil" type="button" data-bs-toggle="dropdown" aria-expanded="false"
@@ -34,7 +38,14 @@
             </div>
 
             <!-- Seulement pour le client : ses commandes -->
-            @if (!estAdmin)
+            @if (estVendeur)
+            {
+                <a class="dropdown-item" asp-controller="Produits" asp-action="Index">
+                    <i class="bi bi-shop"></i>Mes produits
+                </a>
+                <div class="dropdown-divider"></div>
+            }
+            else if (!estAdmin)
             {
                 <a class="dropdown-item" asp-controller="Commandes" asp-action="MesCommandes">
                     <i class="bi bi-receipt"></i>Mes commandes

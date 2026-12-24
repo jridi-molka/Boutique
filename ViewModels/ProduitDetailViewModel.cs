@@ -14,4 +14,7 @@ public class ProduitDetailViewModel
 
     // « Vous aimerez aussi »
     public List<ProduitCarteViewModel> Similaires { get; set; } = new();
+
+    public string? VendeurId { get; set; }
+    public string VendeurNom { get; set; } = string.Empty;
 }
