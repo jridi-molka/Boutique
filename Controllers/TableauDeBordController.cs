@@ -9,10 +9,13 @@ namespace Boutique.Controllers;
 public class TableauDeBordController : Controller
 {
     private readonly IStatistiquesVentesService _ventes;
+    private readonly IStatistiquesClientsService _clients;
 
-    public TableauDeBordController(IStatistiquesVentesService ventes)
+    public TableauDeBordController(IStatistiquesVentesService ventes,
+                                   IStatistiquesClientsService clients)
     {
         _ventes = ventes;
+        _clients = clients;
     }
 
     // GET /TableauDeBord
@@ -20,8 +23,8 @@ public class TableauDeBordController : Controller
     {
         var vm = new TableauDeBordViewModel
         {
-            Ventes = await _ventes.CalculerAsync(6)
-            // Partie B : Clients = await _clients.CalculerAsync()
+            Ventes = await _ventes.CalculerAsync(6),
+            Clients = await _clients.CalculerAsync()
         };
 
         return View(vm);
